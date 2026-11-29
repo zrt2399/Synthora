@@ -45,18 +45,7 @@ namespace Synthora.Interop
         [DllImport("dwmapi.dll", PreserveSig = true)]
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, DwmWindowAttribute attr, ref int attrValue, int attrSize);
 
-        public static bool IsWindows10
-        {
-            get
-            {
-                if (OperatingSystem.IsWindows())
-                {
-                    Version version = Environment.OSVersion.Version;
-                    return version.Major == 10 && version.Build < 22000;
-                }
-                return false;
-            }
-        }
+        public static bool IsWindows10 { get; } = OperatingSystem.IsWindows() && Environment.OSVersion.Version is { Major: 10, Build: < 22000 };
 
         public static bool SetWindowTitleBarDarkMode(IntPtr hWnd, bool enable)
         {
