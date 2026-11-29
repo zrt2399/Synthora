@@ -97,7 +97,7 @@
                   TargetType="Button">
         <Setter Property="Margin" Value="{DynamicResource ThemeControlBorderPadding}" />
         <Setter Property="CornerRadius">
-            <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadiusConverter}" ConverterParameter="{x:Static CornerRadiusType.All}">
+            <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadius}" ConverterParameter="{x:Static CornerRadiusType.All}">
                 <Binding Path="CornerRadius" RelativeSource="{RelativeSource AncestorType=SystemShadowChrome}" />
                 <Binding Path="BorderThickness" RelativeSource="{RelativeSource AncestorType=SystemShadowChrome}" />
                 <Binding Path="Padding" RelativeSource="{RelativeSource AncestorType=SystemShadowChrome}" />

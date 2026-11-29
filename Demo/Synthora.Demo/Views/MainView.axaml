@@ -235,7 +235,7 @@
                                                 <PathIcon Width="16"
                                                           Height="16"
                                                           Margin="-2,0"
-                                                          Data="{Binding Converter={x:Static SynthoraConverters.ThemeModeToPathDataConverter}}" />
+                                                          Data="{Binding Converter={x:Static SynthoraConverters.ThemeModeToPathData}}" />
                                                 <!-- <materialIcons:MaterialIcon Margin="-2,0" Kind="{Binding Converter={StaticResource ThemeModeToIconKindConverter}}" /> -->
                                             </DataTemplate>
                                         </ListBox.ItemTemplate>
@@ -251,7 +251,7 @@
                                                 <PathIcon Width="16"
                                                           Height="16"
                                                           Margin="-2,0"
-                                                          Data="{Binding Converter={x:Static SynthoraConverters.ThemeDensityToPathDataConverter}}" />
+                                                          Data="{Binding Converter={x:Static SynthoraConverters.ThemeDensityToPathData}}" />
                                                 <!-- <materialIcons:MaterialIcon Margin="-2,0" Kind="{Binding Converter={StaticResource DensityStyleToIconKindConverter}}" /> -->
                                             </DataTemplate>
                                         </ListBox.ItemTemplate>

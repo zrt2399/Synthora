@@ -25,7 +25,7 @@
                         <Grid.Styles>
                             <Style Selector="Button">
                                 <Setter Property="CornerRadius">
-                                    <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadiusConverter}" ConverterParameter="{x:Static CornerRadiusType.All}">
+                                    <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadius}" ConverterParameter="{x:Static CornerRadiusType.All}">
                                         <Binding Path="#DialogBorder.CornerRadius" />
                                         <Binding Path="#DialogBorder.BorderThickness" />
                                         <Binding Path="#DialogBorder.Padding" />
@@ -58,7 +58,7 @@
                                     IsVisible="{Binding AlertDialogInstance?.ShowCloseButton, RelativeSource={RelativeSource TemplatedParent}}"
                                     Theme="{StaticResource BorderlessButtonTheme}">
                                 <Button.CornerRadius>
-                                    <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadiusConverter}" ConverterParameter="{x:Static CornerRadiusType.All}">
+                                    <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadius}" ConverterParameter="{x:Static CornerRadiusType.All}">
                                         <Binding Path="#DialogBorder.CornerRadius" />
                                         <Binding Path="#DialogBorder.BorderThickness" />
                                         <Binding Path="#DialogBorder.Padding" />

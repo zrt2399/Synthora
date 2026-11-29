@@ -114,7 +114,7 @@
                                   Classes.Primary="{Binding #Primary.IsChecked}"
                                   Classes.Secondary="{Binding #Secondary.IsChecked}"
                                   Classes.Shadow="{Binding #Shadow.IsChecked}"
-                                  CornerRadius="{Binding #Slider.Value, Converter={x:Static SynthoraConverters.DoubleToCornerRadiusConverter}}"
+                                  CornerRadius="{Binding #Slider.Value, Converter={x:Static SynthoraConverters.DoubleToCornerRadius}}"
                                   ItemsSource="{Binding Employees}" />
                     </DockPanel>
                 </Border>

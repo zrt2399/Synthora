@@ -44,7 +44,7 @@
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="CornerRadius">
-            <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadiusConverter}" ConverterParameter="{x:Static CornerRadiusType.All}">
+            <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadius}" ConverterParameter="{x:Static CornerRadiusType.All}">
                 <Binding Path="$parent[ListBox].CornerRadius" />
                 <Binding Path="$parent[ListBox].BorderThickness" />
                 <Binding Path="$parent[ListBox].Padding" />

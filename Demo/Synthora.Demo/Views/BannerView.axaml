@@ -66,7 +66,7 @@
                                 <Banner Name="LiveBanner"
                                         Classes.Border="{Binding #LiveBannerBorder.IsChecked}"
                                         Content="This live banner updates as you change the styling options."
-                                        CornerRadius="{Binding #LiveBannerCornerRadius.Value, Converter={x:Static SynthoraConverters.DoubleToCornerRadiusConverter}}"
+                                        CornerRadius="{Binding #LiveBannerCornerRadius.Value, Converter={x:Static SynthoraConverters.DoubleToCornerRadius}}"
                                         IconType="Information"
                                         ShowAccentBar="True" />
                             </DockPanel>

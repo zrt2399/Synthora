@@ -7,7 +7,7 @@
                   BasedOn="{StaticResource {x:Type ListBoxItem}}"
                   TargetType="MultiComboBoxItem">
         <Setter Property="CornerRadius">
-            <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadiusConverter}" ConverterParameter="{x:Static CornerRadiusType.All}">
+            <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadius}" ConverterParameter="{x:Static CornerRadiusType.All}">
                 <Binding Path="$parent[MultiComboBox].(ComboBoxAttach.PopupCornerRadius)" />
                 <Binding Path="$parent[MultiComboBox].(ComboBoxAttach.PopupBorderThickness)" />
                 <Binding Path="$parent[MultiComboBox].(ComboBoxAttach.PopupPadding)" />

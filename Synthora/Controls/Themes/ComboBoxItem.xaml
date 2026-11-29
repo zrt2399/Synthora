@@ -8,7 +8,7 @@
         <Setter Property="Padding" Value="{DynamicResource ThemeControlPadding}" />
         <Setter Property="ComboBoxAttach.UsePopupPaddingForBringIntoView" Value="True" />
         <Setter Property="CornerRadius">
-            <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadiusConverter}" ConverterParameter="{x:Static CornerRadiusType.All}">
+            <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadius}" ConverterParameter="{x:Static CornerRadiusType.All}">
                 <Binding Path="$parent[ComboBox].(ComboBoxAttach.PopupCornerRadius)" />
                 <Binding Path="$parent[ComboBox].(ComboBoxAttach.PopupBorderThickness)" />
                 <Binding Path="$parent[ComboBox].(ComboBoxAttach.PopupPadding)" />

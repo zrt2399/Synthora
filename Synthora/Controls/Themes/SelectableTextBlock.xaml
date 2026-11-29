@@ -17,7 +17,7 @@
                   Header="{DynamicResource StringTextFlyoutSelectAllText}"
                   InputGesture="{x:Static KeyGestureUtils.SelectAll}">
             <MenuItem.IsEnabled>
-                <MultiBinding Converter="{x:Static SynthoraConverters.TextBlockHasContentConverter}">
+                <MultiBinding Converter="{x:Static SynthoraConverters.TextBlockHasContent}">
                     <Binding Path="$parent[SelectableTextBlock].Text" />
                     <Binding Path="$parent[SelectableTextBlock].Inlines?.Count" />
                 </MultiBinding>
@@ -37,7 +37,7 @@
                   Header="{DynamicResource StringTextFlyoutSelectAllText}"
                   InputGesture="{x:Static KeyGestureUtils.SelectAll}">
             <MenuItem.IsEnabled>
-                <MultiBinding Converter="{x:Static SynthoraConverters.TextBlockHasContentConverter}">
+                <MultiBinding Converter="{x:Static SynthoraConverters.TextBlockHasContent}">
                     <Binding Path="$parent[SelectableTextBlock].Text" />
                     <Binding Path="$parent[SelectableTextBlock].Inlines?.Count" />
                 </MultiBinding>

@@ -46,10 +46,10 @@
                                     VerticalAlignment="Center"
                                     Spacing="10">
                             <SelectableTextBlock HorizontalAlignment="Center"
-                                                 Foreground="{Binding $parent[ShadowChrome].Background, Converter={x:Static SynthoraConverters.ContrastColorConverter}}"
+                                                 Foreground="{Binding $parent[ShadowChrome].Background, Converter={x:Static SynthoraConverters.ContrastColor}}"
                                                  Text="{Binding}" />
                             <SelectableTextBlock HorizontalAlignment="Center"
-                                                 Foreground="{Binding $parent[ShadowChrome].Background, Converter={x:Static SynthoraConverters.ContrastColorConverter}}"
+                                                 Foreground="{Binding $parent[ShadowChrome].Background, Converter={x:Static SynthoraConverters.ContrastColor}}"
                                                  Text="{Binding $parent[ShadowChrome].Background}" />
                         </StackPanel>
                     </ShadowChrome>

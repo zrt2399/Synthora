@@ -45,7 +45,7 @@
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="CornerRadius">
-            <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadiusConverter}" ConverterParameter="{x:Static CornerRadiusType.All}">
+            <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadius}" ConverterParameter="{x:Static CornerRadiusType.All}">
                 <Binding Path="$parent[CommandBar].CornerRadius" />
                 <Binding Path="$parent[CommandBar].BorderThickness" />
                 <Binding Path="$parent[CommandBar].Padding" />
@@ -146,7 +146,7 @@
         <!--  IsInOverflow: full-width horizontal layout  -->
         <Style Selector="^[IsInOverflow=True]">
             <Setter Property="CornerRadius">
-                <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadiusConverter}" ConverterParameter="{x:Static CornerRadiusType.All}">
+                <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadius}" ConverterParameter="{x:Static CornerRadiusType.All}">
                     <Binding Path="CornerRadius" RelativeSource="{RelativeSource AncestorType=SystemShadowChrome}" />
                     <Binding Path="BorderThickness" RelativeSource="{RelativeSource AncestorType=SystemShadowChrome}" />
                     <Binding Path="Padding" RelativeSource="{RelativeSource AncestorType=ScrollViewer}" />
@@ -248,7 +248,7 @@
         <!--  IsInOverflow: full-width horizontal layout  -->
         <Style Selector="^[IsInOverflow=True]">
             <Setter Property="CornerRadius">
-                <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadiusConverter}" ConverterParameter="{x:Static CornerRadiusType.All}">
+                <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadius}" ConverterParameter="{x:Static CornerRadiusType.All}">
                     <Binding Path="CornerRadius" RelativeSource="{RelativeSource AncestorType=SystemShadowChrome}" />
                     <Binding Path="BorderThickness" RelativeSource="{RelativeSource AncestorType=SystemShadowChrome}" />
                     <Binding Path="Padding" RelativeSource="{RelativeSource AncestorType=ScrollViewer}" />

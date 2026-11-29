@@ -27,7 +27,7 @@
                                       Content="{TemplateBinding Content}"
                                       ContentTemplate="{TemplateBinding ContentTemplate}">
                         <ContentPresenter.CornerRadius>
-                            <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadiusConverter}" ConverterParameter="{x:Static CornerRadiusType.All}">
+                            <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadius}" ConverterParameter="{x:Static CornerRadiusType.All}">
                                 <TemplateBinding Property="CornerRadius" />
                                 <TemplateBinding Property="BorderThickness" />
                             </MultiBinding>
