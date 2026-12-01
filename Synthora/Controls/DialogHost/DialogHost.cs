@@ -365,7 +365,7 @@ namespace Synthora.Controls
         /// <summary>
         /// Closes a dialog on the host identified by <paramref name="dialogIdentifier"/>.
         /// </summary>
-        public static void Close(object? parameter, string? dialogIdentifier = null, object? content = null)
+        public static void Close(object? parameter = null, string? dialogIdentifier = null, object? content = null)
         {
             GetInstance(dialogIdentifier).CloseDialog(parameter, content);
         }
@@ -388,7 +388,7 @@ namespace Synthora.Controls
         /// <summary>
         /// Closes a dialog.
         /// </summary>
-        public void CloseDialog(object? parameter, object? content = null)
+        public void CloseDialog(object? parameter = null, object? content = null)
         {
             if (CheckAccess())
             {
@@ -449,7 +449,7 @@ namespace Synthora.Controls
             RaiseDialogOpenedEvent(dialogHostInstance);
         }
 
-        internal void CloseDialog(DialogHostInstance dialogInstance, object? parameter, bool canCancel = true)
+        internal void CloseDialog(DialogHostInstance dialogInstance, object? parameter = null, bool canCancel = true)
         {
             var dialogOverlayPopupHost = _dialogs.FirstOrDefault(x => x.DialogHostInstance == dialogInstance);
             if (dialogOverlayPopupHost == null)
