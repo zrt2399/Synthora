@@ -48,7 +48,6 @@
                                      Margin="2,0,2,10"
                                      HorizontalAlignment="Left"
                                      VerticalAlignment="Top"
-                                     FontWeight="SemiBold"
                                      IsVisible="{Binding AlertDialogInstance?.Title, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                      Text="{Binding AlertDialogInstance?.Title, RelativeSource={RelativeSource TemplatedParent}}" />
                             <Button HorizontalAlignment="Right"
