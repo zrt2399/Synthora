@@ -9,7 +9,7 @@ namespace Synthora.Controls
     /// <summary>
     /// Presents a control header with an optional required indicator.
     /// </summary>
-    public class HeaderPresenter : ContentControl
+    internal class HeaderPresenter : ContentControl
     {
         private readonly List<IDisposable> _subscriptions = [];
         private Control? _subscriptionParent;
@@ -67,6 +67,7 @@ namespace Synthora.Controls
                 return;
             }
 
+            _subscriptions.Add(Bind(IsHitTestVisibleProperty, templatedParent.GetObservable(TextBoxAttach.HeaderIsHitTestVisibleProperty)));
             _subscriptions.Add(Bind(ContentProperty, templatedParent.GetObservable(TextBoxAttach.HeaderProperty)));
             _subscriptions.Add(Bind(HorizontalAlignmentProperty, templatedParent.GetObservable(TextBoxAttach.HeaderHorizontalAlignmentProperty)));
             _subscriptions.Add(Bind(VerticalAlignmentProperty, templatedParent.GetObservable(TextBoxAttach.HeaderVerticalAlignmentProperty)));

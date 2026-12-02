@@ -12,6 +12,9 @@ namespace Synthora.Attaches
         public static readonly AttachedProperty<Dock> HeaderPlacementProperty =
             AvaloniaProperty.RegisterAttached<TextBoxAttach, Control, Dock>("HeaderPlacement", Dock.Top);
 
+        public static readonly AttachedProperty<bool> HeaderIsHitTestVisibleProperty =
+            AvaloniaProperty.RegisterAttached<TextBoxAttach, Control, bool>("HeaderIsHitTestVisible");
+
         public static readonly AttachedProperty<HorizontalAlignment> HeaderHorizontalAlignmentProperty =
             AvaloniaProperty.RegisterAttached<TextBoxAttach, Control, HorizontalAlignment>("HeaderHorizontalAlignment", HorizontalAlignment.Left);
 
@@ -35,6 +38,9 @@ namespace Synthora.Attaches
 
         public static Dock GetHeaderPlacement(Control obj) => obj.GetValue(HeaderPlacementProperty);
         public static void SetHeaderPlacement(Control obj, Dock value) => obj.SetValue(HeaderPlacementProperty, value);
+
+        public static bool GetHeaderIsHitTestVisible(Control obj) => obj.GetValue(HeaderIsHitTestVisibleProperty);
+        public static void SetHeaderIsHitTestVisible(Control obj, bool value) => obj.SetValue(HeaderIsHitTestVisibleProperty, value);
 
         public static HorizontalAlignment GetHeaderHorizontalAlignment(Control obj) => obj.GetValue(HeaderHorizontalAlignmentProperty);
         public static void SetHeaderHorizontalAlignment(Control obj, HorizontalAlignment value) => obj.SetValue(HeaderHorizontalAlignmentProperty, value);
