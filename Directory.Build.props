@@ -1,11 +1,11 @@
 <Project>
 	<PropertyGroup>
-		<Version>2.6.0.0</Version>
-		<AvaloniaVersion>12.2.0</AvaloniaVersion>
+		<Version>2.6.1.0</Version>
+		<AvaloniaVersion>12.2.1</AvaloniaVersion>
 		<AvaloniaDataGridVersion>12.1.2</AvaloniaDataGridVersion>
 		<FileVersion>$(Version)</FileVersion>
 		<AssemblyVersion>$(Version)</AssemblyVersion>
 
-		<DemoAvaloniaVersion>12.2.0</DemoAvaloniaVersion>
+		<DemoAvaloniaVersion>12.2.1</DemoAvaloniaVersion>
 	</PropertyGroup>
 </Project>
