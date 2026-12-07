@@ -65,6 +65,7 @@ namespace Synthora.Demo.ViewModels
                     IsSelected = true
                 }),
                 CreateItem(new BrushesViewModel()),
+                CreateItem(new BackdropEffectViewModel()),
                 CreateItem(new InputViewModel()),
                 CreateItem(new TextBlockViewModel()),
                 CreateItem(new ButtonsViewModel()),

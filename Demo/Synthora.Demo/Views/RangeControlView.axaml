@@ -90,7 +90,7 @@
                                  Value="{Binding #SecondarySlider.Value}" />
                     <ProgressBar IsIndeterminate="{Binding #ProgressRingToggle.IsChecked}" />
                     <Divider Content="ProgressRing" Orientation="Horizontal" />
-                    <StackPanel Orientation="Horizontal" Spacing="20">
+                    <StackPanel Orientation="Horizontal" Spacing="16">
                         <ProgressRing VerticalAlignment="Center" />
                         <ProgressRing Width="48"
                                       Height="48"

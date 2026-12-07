@@ -125,6 +125,9 @@
                             <DataTemplate DataType="vm:BrushesViewModel">
                                 <views:BrushesView />
                             </DataTemplate>
+                            <DataTemplate DataType="vm:BackdropEffectViewModel">
+                                <views:BackdropEffectView />
+                            </DataTemplate>
                             <DataTemplate DataType="vm:InputViewModel">
                                 <views:InputView />
                             </DataTemplate>
