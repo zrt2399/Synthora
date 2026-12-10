@@ -48,9 +48,9 @@
                             <HeaderPresenter />
 
                             <Button Name="PART_FlyoutButton"
-                                    Width="{TemplateBinding TextBoxAttach.Width}"
-                                    MinWidth="{TemplateBinding TextBoxAttach.MinWidth}"
-                                    MaxWidth="{TemplateBinding TextBoxAttach.MaxWidth}"
+                                    Width="{TemplateBinding TextBoxAssist.Width}"
+                                    MinWidth="{TemplateBinding TextBoxAssist.MinWidth}"
+                                    MaxWidth="{TemplateBinding TextBoxAssist.MaxWidth}"
                                     Background="{TemplateBinding Background}"
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     BorderThickness="{TemplateBinding BorderThickness}"
@@ -98,13 +98,13 @@
                     </DataValidationErrors>
                     <Popup Name="PART_Popup"
                            IsLightDismissEnabled="True"
-                           IsOpen="{TemplateBinding DateTimePickerAttach.IsDropDownOpen,
+                           IsOpen="{TemplateBinding DateTimePickerAssist.IsDropDownOpen,
                                                     Mode=TwoWay}"
                            Placement="Bottom"
                            PlacementTarget="{Binding ElementName=PART_FlyoutButton}"
-                           ScrollViewerAttach.IsDisabled="True"
+                           ScrollViewerAssist.IsDisabled="True"
                            WindowManagerAddShadowHint="False">
-                        <!--  ScrollViewerAttach.IsDisabled="True" fix mouse scrolling triggers parent  -->
+                        <!--  ScrollViewerAssist.IsDisabled="True" fix mouse scrolling triggers parent  -->
                         <SystemShadowChrome Name="Popup_Border"
                                             Width="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
                                             BorderBrush="{TemplateBinding BorderBrush}"
@@ -120,7 +120,7 @@
             <Setter Property="VerticalAlignment" Value="{TemplateBinding VerticalContentAlignment}" />
         </Style>
 
-        <Style Selector="^[(DateTimePickerAttach.IsDropDownOpen)=True]">
+        <Style Selector="^[(DateTimePickerAssist.IsDropDownOpen)=True]">
             <Setter Property="BorderBrush" Value="{DynamicResource SynthoraBorderBrush}" />
         </Style>
 
@@ -206,7 +206,7 @@
                         <Button Name="PART_AcceptButton"
                                 Grid.Row="1"
                                 Grid.Column="0"
-                                FocusAttach.FocusOnLoaded="True"
+                                FocusAssist.FocusOnLoaded="True"
                                 Theme="{StaticResource SimpleDateTimePickerAcceptButtonTheme}" />
                         <Button Name="PART_DismissButton"
                                 Grid.Row="1"

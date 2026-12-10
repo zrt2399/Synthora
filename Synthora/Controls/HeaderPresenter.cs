@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
-using Synthora.Attaches;
+using Synthora.AttachedProperties;
 
 namespace Synthora.Controls
 {
@@ -67,12 +67,12 @@ namespace Synthora.Controls
                 return;
             }
 
-            _subscriptions.Add(Bind(IsHitTestVisibleProperty, templatedParent.GetObservable(TextBoxAttach.HeaderIsHitTestVisibleProperty)));
-            _subscriptions.Add(Bind(ContentProperty, templatedParent.GetObservable(TextBoxAttach.HeaderProperty)));
-            _subscriptions.Add(Bind(HorizontalAlignmentProperty, templatedParent.GetObservable(TextBoxAttach.HeaderHorizontalAlignmentProperty)));
-            _subscriptions.Add(Bind(VerticalAlignmentProperty, templatedParent.GetObservable(TextBoxAttach.HeaderVerticalAlignmentProperty)));
-            _subscriptions.Add(Bind(DockPanel.DockProperty, templatedParent.GetObservable(TextBoxAttach.HeaderPlacementProperty)));
-            _subscriptions.Add(Bind(IsRequiredProperty, templatedParent.GetObservable(TextBoxAttach.IsRequiredProperty)));
+            _subscriptions.Add(Bind(IsHitTestVisibleProperty, templatedParent.GetObservable(TextBoxAssist.HeaderIsHitTestVisibleProperty)));
+            _subscriptions.Add(Bind(ContentProperty, templatedParent.GetObservable(TextBoxAssist.HeaderProperty)));
+            _subscriptions.Add(Bind(HorizontalAlignmentProperty, templatedParent.GetObservable(TextBoxAssist.HeaderHorizontalAlignmentProperty)));
+            _subscriptions.Add(Bind(VerticalAlignmentProperty, templatedParent.GetObservable(TextBoxAssist.HeaderVerticalAlignmentProperty)));
+            _subscriptions.Add(Bind(DockPanel.DockProperty, templatedParent.GetObservable(TextBoxAssist.HeaderPlacementProperty)));
+            _subscriptions.Add(Bind(IsRequiredProperty, templatedParent.GetObservable(TextBoxAssist.IsRequiredProperty)));
         }
 
         private void ClearSubscriptions()

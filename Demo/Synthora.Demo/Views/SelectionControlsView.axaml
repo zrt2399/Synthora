@@ -34,7 +34,7 @@
                                 Secondary
                             </CheckBox>
                             <CheckBox />
-                            <CheckBox CornerRadiusAttach.IsCircular="True" />
+                            <CheckBox CornerRadiusAssist.IsCircular="True" />
                             <CheckBox IsChecked="{x:Null}" IsThreeState="True">Three-state</CheckBox>
                         </WrapPanel>
                     </StackPanel>
@@ -79,7 +79,7 @@
                         </WrapPanel>
                         <ListBox AutoScrollToSelectedItem="False"
                                  Classes="Primary Uniform"
-                                 CornerRadiusAttach.IsCircular="True"
+                                 CornerRadiusAssist.IsCircular="True"
                                  ItemsSource="{EnumBindingSource SelectionMode}"
                                  SelectedIndex="0"
                                  Theme="{StaticResource SegmentedListBoxTheme}" />

@@ -2,36 +2,36 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 
-namespace Synthora.Attaches
+namespace Synthora.AttachedProperties
 {
-    public class TextBoxAttach
+    public class TextBoxAssist
     {
         public static readonly AttachedProperty<object?> HeaderProperty =
-            AvaloniaProperty.RegisterAttached<TextBoxAttach, Control, object?>("Header");
+            AvaloniaProperty.RegisterAttached<TextBoxAssist, Control, object?>("Header");
 
         public static readonly AttachedProperty<Dock> HeaderPlacementProperty =
-            AvaloniaProperty.RegisterAttached<TextBoxAttach, Control, Dock>("HeaderPlacement", Dock.Top);
+            AvaloniaProperty.RegisterAttached<TextBoxAssist, Control, Dock>("HeaderPlacement", Dock.Top);
 
         public static readonly AttachedProperty<bool> HeaderIsHitTestVisibleProperty =
-            AvaloniaProperty.RegisterAttached<TextBoxAttach, Control, bool>("HeaderIsHitTestVisible");
+            AvaloniaProperty.RegisterAttached<TextBoxAssist, Control, bool>("HeaderIsHitTestVisible");
 
         public static readonly AttachedProperty<HorizontalAlignment> HeaderHorizontalAlignmentProperty =
-            AvaloniaProperty.RegisterAttached<TextBoxAttach, Control, HorizontalAlignment>("HeaderHorizontalAlignment", HorizontalAlignment.Left);
+            AvaloniaProperty.RegisterAttached<TextBoxAssist, Control, HorizontalAlignment>("HeaderHorizontalAlignment", HorizontalAlignment.Left);
 
         public static readonly AttachedProperty<VerticalAlignment> HeaderVerticalAlignmentProperty =
-            AvaloniaProperty.RegisterAttached<TextBoxAttach, Control, VerticalAlignment>("HeaderVerticalAlignment", VerticalAlignment.Center);
+            AvaloniaProperty.RegisterAttached<TextBoxAssist, Control, VerticalAlignment>("HeaderVerticalAlignment", VerticalAlignment.Center);
 
         public static readonly AttachedProperty<bool> IsRequiredProperty =
-            AvaloniaProperty.RegisterAttached<TextBoxAttach, Control, bool>("IsRequired");
+            AvaloniaProperty.RegisterAttached<TextBoxAssist, Control, bool>("IsRequired");
 
         public static readonly AttachedProperty<double> MinWidthProperty =
-            AvaloniaProperty.RegisterAttached<TextBoxAttach, Control, double>("MinWidth");
+            AvaloniaProperty.RegisterAttached<TextBoxAssist, Control, double>("MinWidth");
 
         public static readonly AttachedProperty<double> WidthProperty =
-            AvaloniaProperty.RegisterAttached<TextBoxAttach, Control, double>("Width", double.NaN);
+            AvaloniaProperty.RegisterAttached<TextBoxAssist, Control, double>("Width", double.NaN);
 
         public static readonly AttachedProperty<double> MaxWidthProperty =
-            AvaloniaProperty.RegisterAttached<TextBoxAttach, Control, double>("MaxWidth", double.PositiveInfinity);
+            AvaloniaProperty.RegisterAttached<TextBoxAssist, Control, double>("MaxWidth", double.PositiveInfinity);
 
         public static object? GetHeader(Control obj) => obj.GetValue(HeaderProperty);
         public static void SetHeader(Control obj, object? value) => obj.SetValue(HeaderProperty, value);

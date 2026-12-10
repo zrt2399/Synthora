@@ -1,15 +1,15 @@
 using Avalonia;
 using Avalonia.Controls;
 
-namespace Synthora.Attaches
+namespace Synthora.AttachedProperties
 {
-    public class DropDownButtonAttach
+    public class DropDownButtonAssist
     {
         public static readonly AttachedProperty<object?> DropDownIconProperty =
-            AvaloniaProperty.RegisterAttached<DropDownButtonAttach, Control, object?>("DropDownIcon");
+            AvaloniaProperty.RegisterAttached<DropDownButtonAssist, Control, object?>("DropDownIcon");
 
         public static readonly AttachedProperty<bool> DropDownIconAnimationEnabledProperty =
-            AvaloniaProperty.RegisterAttached<DropDownButtonAttach, Control, bool>("DropDownIconAnimationEnabled", defaultValue: true);
+            AvaloniaProperty.RegisterAttached<DropDownButtonAssist, Control, bool>("DropDownIconAnimationEnabled", defaultValue: true);
 
         public static object? GetDropDownIcon(Control obj) => obj.GetValue(DropDownIconProperty);
         public static void SetDropDownIcon(Control obj, object? value) => obj.SetValue(DropDownIconProperty, value);

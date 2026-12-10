@@ -1,12 +1,12 @@
 using Avalonia;
 using Avalonia.Controls;
 
-namespace Synthora.Attaches
+namespace Synthora.AttachedProperties
 {
-    public class ButtonAttach
+    public class ButtonAssist
     { 
         public static readonly AttachedProperty<bool> ShowShadowOnInteractionProperty =
-            AvaloniaProperty.RegisterAttached<ButtonAttach, Control, bool>("ShowShadowOnInteraction", defaultValue: true);
+            AvaloniaProperty.RegisterAttached<ButtonAssist, Control, bool>("ShowShadowOnInteraction", defaultValue: true);
 
         public static bool GetShowShadowOnInteraction(Control obj) => obj.GetValue(ShowShadowOnInteractionProperty);
         public static void SetShowShadowOnInteraction(Control obj, bool value) => obj.SetValue(ShowShadowOnInteractionProperty, value);

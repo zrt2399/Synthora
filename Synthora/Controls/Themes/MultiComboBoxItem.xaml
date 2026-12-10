@@ -8,9 +8,9 @@
                   TargetType="MultiComboBoxItem">
         <Setter Property="CornerRadius">
             <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadius}" ConverterParameter="{x:Static CornerRadiusType.All}">
-                <Binding Path="$parent[MultiComboBox].(ComboBoxAttach.PopupCornerRadius)" />
-                <Binding Path="$parent[MultiComboBox].(ComboBoxAttach.PopupBorderThickness)" />
-                <Binding Path="$parent[MultiComboBox].(ComboBoxAttach.PopupPadding)" />
+                <Binding Path="$parent[MultiComboBox].(ComboBoxAssist.PopupCornerRadius)" />
+                <Binding Path="$parent[MultiComboBox].(ComboBoxAssist.PopupBorderThickness)" />
+                <Binding Path="$parent[MultiComboBox].(ComboBoxAssist.PopupPadding)" />
                 <Binding Path="$self.Margin" />
                 <Binding Path="$self.BorderThickness" />
             </MultiBinding>

@@ -87,9 +87,9 @@
         <Setter Property="MinWidth" Value="{DynamicResource SegmentedTabItemMinWidth}" />
         <Setter Property="CornerRadius">
             <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadius}" ConverterParameter="{x:Static CornerRadiusType.All}">
-                <Binding Path="$parent[TabControl].(TabControlAttach.HeaderCornerRadius)" />
-                <Binding Path="$parent[TabControl].(TabControlAttach.HeaderBorderThickness)" />
-                <Binding Path="$parent[TabControl].(TabControlAttach.HeaderPadding)" />
+                <Binding Path="$parent[TabControl].(TabControlAssist.HeaderCornerRadius)" />
+                <Binding Path="$parent[TabControl].(TabControlAssist.HeaderBorderThickness)" />
+                <Binding Path="$parent[TabControl].(TabControlAssist.HeaderPadding)" />
                 <Binding Path="$self.Margin" />
                 <Binding Path="$self.BorderThickness" />
             </MultiBinding>
@@ -132,9 +132,9 @@
     <ControlTheme x:Key="CardTabItemTheme" TargetType="TabItem">
         <Setter Property="Background" Value="{DynamicResource SynthoraMidBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SynthoraBorderBrush}" />
-        <Setter Property="BorderThickness" Value="{Binding $parent[TabControl].(TabControlAttach.HeaderBorderThickness)}" />
-        <Setter Property="CornerRadius" Value="{Binding $parent[TabControl].(TabControlAttach.HeaderCornerRadius)}" />
-        <Setter Property="Padding" Value="{Binding $parent[TabControl].(TabControlAttach.HeaderPadding)}" />
+        <Setter Property="BorderThickness" Value="{Binding $parent[TabControl].(TabControlAssist.HeaderBorderThickness)}" />
+        <Setter Property="CornerRadius" Value="{Binding $parent[TabControl].(TabControlAssist.HeaderCornerRadius)}" />
+        <Setter Property="Padding" Value="{Binding $parent[TabControl].(TabControlAssist.HeaderPadding)}" />
         <Setter Property="FontSize" Value="{DynamicResource FontSizeLarge}" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="VerticalContentAlignment" Value="Center" />

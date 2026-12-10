@@ -22,15 +22,15 @@
                         <ComboBox Name="Orientation"
                                   ItemsSource="{EnumBindingSource Orientation}"
                                   SelectedItem="{x:Static Orientation.Vertical}"
-                                  TextBoxAttach.Header="Orientation:"
-                                  TextBoxAttach.HeaderPlacement="Left" />
+                                  TextBoxAssist.Header="Orientation:"
+                                  TextBoxAssist.HeaderPlacement="Left" />
                     </StackPanel>
 
                     <ScrollViewer Width="600"
                                   Height="400"
                                   AllowAutoHide="{Binding #AutoHide.IsChecked}"
                                   HorizontalScrollBarVisibility="Auto"
-                                  ScrollViewerAttach.Orientation="{Binding #Orientation.SelectedItem}">
+                                  ScrollViewerAssist.Orientation="{Binding #Orientation.SelectedItem}">
                         <Grid Width="1000"
                               Height="800"
                               ColumnDefinitions="*,Auto,*"

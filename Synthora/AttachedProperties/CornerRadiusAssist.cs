@@ -5,14 +5,14 @@ using Avalonia.Data;
 using Avalonia.Input;
 using Synthora.Converters;
 
-namespace Synthora.Attaches
+namespace Synthora.AttachedProperties
 {
-    public class CornerRadiusAttach
+    public class CornerRadiusAssist
     {
         public static readonly AttachedProperty<bool> IsCircularProperty =
-            AvaloniaProperty.RegisterAttached<CornerRadiusAttach, InputElement, bool>("IsCircular");
+            AvaloniaProperty.RegisterAttached<CornerRadiusAssist, InputElement, bool>("IsCircular");
 
-        static CornerRadiusAttach()
+        static CornerRadiusAssist()
         {
             IsCircularProperty.Changed.AddClassHandler<InputElement, bool>((s, e) => OnIsCircularChanged(e));
         }

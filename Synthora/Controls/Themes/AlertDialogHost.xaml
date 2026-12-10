@@ -97,7 +97,7 @@
                                      HorizontalAlignment="Right"
                                      Classes.FooterStretched="{Binding AlertDialogInstance?.IsFooterStretched, RelativeSource={RelativeSource TemplatedParent}}"
                                      ColumnSpacing="10"
-                                     FocusAttach.IsFocused="True"
+                                     FocusAssist.IsFocused="True"
                                      IsVisible="{Binding AlertDialogInstance?.DialogButton, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.NotEqual}, ConverterParameter={x:Static overlays:DialogButton.None}}"
                                      Rows="1">
                             <UniformGrid.Styles>

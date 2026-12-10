@@ -144,13 +144,13 @@
                             <TextBlock Classes="sectionLabel" Text="FILE PICKER" />
                         </StackPanel>
                         <PathPicker PlaceholderText="Pick a folder"
-                                    TextBoxAttach.Header="PathPicker(Folder)"
+                                    TextBoxAssist.Header="PathPicker(Folder)"
                                     UseFolderDialog="True" />
                         <PathPicker AllowMultiple="True"
                                     FilePickerFileTypes="{Binding FilePickerFileTypes}"
                                     PlaceholderText="Pick files"
                                     SelectedPaths="{Binding SelectedFiles}"
-                                    TextBoxAttach.Header="PathPicker(Multiple Files)" />
+                                    TextBoxAssist.Header="PathPicker(Multiple Files)" />
                     </StackPanel>
                 </Border>
 

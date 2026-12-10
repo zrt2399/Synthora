@@ -38,8 +38,8 @@
 
                             <ComboBox ItemsSource="{EnumBindingSource DataGridHeadersVisibility}"
                                       SelectedItem="{Binding #GroupingDataGrid.HeadersVisibility}"
-                                      TextBoxAttach.Header="HeadersVisibility:"
-                                      TextBoxAttach.HeaderPlacement="Left" />
+                                      TextBoxAssist.Header="HeadersVisibility:"
+                                      TextBoxAssist.HeaderPlacement="Left" />
 
                             <Button Classes="Primary"
                                     Command="{Binding ExpandAllGroups}"
@@ -51,7 +51,7 @@
                                     Theme="{StaticResource SolidButtonTheme}" />
                         </WrapPanel>
                         <DataGrid Name="GroupingDataGrid"
-                                  DataGridAttach.IsAllExpanded="{Binding IsAllExpanded}"
+                                  DataGridAssist.IsAllExpanded="{Binding IsAllExpanded}"
                                   HeadersVisibility="All"
                                   ItemsSource="{Binding DataGridCollectionView}" />
                     </DockPanel>
@@ -91,12 +91,12 @@
 
                             <ComboBox ItemsSource="{EnumBindingSource DataGridHeadersVisibility}"
                                       SelectedItem="{Binding #StylingDataGrid.HeadersVisibility}"
-                                      TextBoxAttach.Header="HeadersVisibility:"
-                                      TextBoxAttach.HeaderPlacement="Left" />
+                                      TextBoxAssist.Header="HeadersVisibility:"
+                                      TextBoxAssist.HeaderPlacement="Left" />
                             <ComboBox ItemsSource="{EnumBindingSource DataGridGridLinesVisibility}"
                                       SelectedItem="{Binding #StylingDataGrid.GridLinesVisibility}"
-                                      TextBoxAttach.Header="GridLinesVisibility:"
-                                      TextBoxAttach.HeaderPlacement="Left" />
+                                      TextBoxAssist.Header="GridLinesVisibility:"
+                                      TextBoxAssist.HeaderPlacement="Left" />
 
                             <Button Classes="Warning"
                                     Command="{Binding ClearEmployees}"

@@ -17,10 +17,10 @@
         <Style Selector="^[TabStripPlacement=Bottom] /template/ Border#HeaderRoot">
             <Setter Property="BorderThickness" Value="0,1,0,0" />
         </Style>
-        <Style Selector="^[(TabControlAttach.ShowHeaderSeparator)=False] /template/ Border#HeaderRoot">
+        <Style Selector="^[(TabControlAssist.ShowHeaderSeparator)=False] /template/ Border#HeaderRoot">
             <Setter Property="BorderThickness" Value="0" />
         </Style>
-        <Style Selector="^[(TabControlAttach.ShowHeaderShadow)=True] /template/ Border#HeaderRoot">
+        <Style Selector="^[(TabControlAssist.ShowHeaderShadow)=True] /template/ Border#HeaderRoot">
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="ZIndex" Value="1" />
             <Setter Property="BoxShadow" Value="{DynamicResource TabItemHeaderBoxShadow}" />
@@ -42,8 +42,8 @@
                                 BorderBrush="{DynamicResource SynthoraBorderBrush}"
                                 DockPanel.Dock="{TemplateBinding TabStripPlacement}">
                             <ItemsPresenter Name="PART_ItemsPresenter"
-                                            HorizontalAlignment="{TemplateBinding TabControlAttach.HorizontalHeaderAlignment}"
-                                            VerticalAlignment="{TemplateBinding TabControlAttach.VerticalHeaderAlignment}"
+                                            HorizontalAlignment="{TemplateBinding TabControlAssist.HorizontalHeaderAlignment}"
+                                            VerticalAlignment="{TemplateBinding TabControlAssist.VerticalHeaderAlignment}"
                                             ItemsPanel="{TemplateBinding ItemsPanel}" />
                         </Border>
 
@@ -71,8 +71,8 @@
     <ControlTheme x:Key="SegmentedTabControlTheme"
                   BasedOn="{StaticResource TabControlBaseTheme}"
                   TargetType="TabControl">
-        <Setter Property="TabControlAttach.HeaderCornerRadius" Value="{DynamicResource ThemeBorderCornerRadiusLarge}" />
-        <Setter Property="TabControlAttach.HeaderPadding" Value="{DynamicResource ThemeControlBorderPadding}" />
+        <Setter Property="TabControlAssist.HeaderCornerRadius" Value="{DynamicResource ThemeBorderCornerRadiusLarge}" />
+        <Setter Property="TabControlAssist.HeaderPadding" Value="{DynamicResource ThemeControlBorderPadding}" />
         <Setter Property="ItemContainerTheme" Value="{StaticResource SegmentedTabItemTheme}" />
         <Setter Property="ItemsPanel">
             <ItemsPanelTemplate>
@@ -93,12 +93,12 @@
                                 BorderBrush="{DynamicResource SynthoraBorderBrush}"
                                 DockPanel.Dock="{TemplateBinding TabStripPlacement}">
                             <Border Margin="{DynamicResource ThemeControlBorderPadding}"
-                                    Padding="{TemplateBinding TabControlAttach.HeaderPadding}"
-                                    HorizontalAlignment="{TemplateBinding TabControlAttach.HorizontalHeaderAlignment}"
-                                    VerticalAlignment="{TemplateBinding TabControlAttach.VerticalHeaderAlignment}"
+                                    Padding="{TemplateBinding TabControlAssist.HeaderPadding}"
+                                    HorizontalAlignment="{TemplateBinding TabControlAssist.HorizontalHeaderAlignment}"
+                                    VerticalAlignment="{TemplateBinding TabControlAssist.VerticalHeaderAlignment}"
                                     Background="{DynamicResource SynthoraMidBrush}"
-                                    BorderThickness="{TemplateBinding TabControlAttach.HeaderBorderThickness}"
-                                    CornerRadius="{TemplateBinding TabControlAttach.HeaderCornerRadius}">
+                                    BorderThickness="{TemplateBinding TabControlAssist.HeaderBorderThickness}"
+                                    CornerRadius="{TemplateBinding TabControlAssist.HeaderCornerRadius}">
                                 <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
                             </Border>
                         </Border>
@@ -130,13 +130,13 @@
                 </ItemsPanelTemplate>
             </Setter>
             <Style Selector="^[TabStripPlacement=Top], ^[TabStripPlacement=Bottom]">
-                <Setter Property="TabControlAttach.HorizontalHeaderAlignment" Value="Stretch" />
+                <Setter Property="TabControlAssist.HorizontalHeaderAlignment" Value="Stretch" />
                 <Style Selector="^ /template/ ItemsPresenter#PART_ItemsPresenter &gt; UniformGrid">
                     <Setter Property="Rows" Value="1" />
                 </Style>
             </Style>
             <Style Selector="^[TabStripPlacement=Left], ^[TabStripPlacement=Right]">
-                <Setter Property="TabControlAttach.VerticalHeaderAlignment" Value="Stretch" />
+                <Setter Property="TabControlAssist.VerticalHeaderAlignment" Value="Stretch" />
                 <Style Selector="^ /template/ ItemsPresenter#PART_ItemsPresenter &gt; UniformGrid">
                     <Setter Property="Columns" Value="1" />
                 </Style>
@@ -147,10 +147,10 @@
     <ControlTheme x:Key="CardTabControlTheme"
                   BasedOn="{StaticResource TabControlBaseTheme}"
                   TargetType="TabControl">
-        <Setter Property="TabControlAttach.ShowHeaderSeparator" Value="False" />
-        <Setter Property="TabControlAttach.HeaderPadding" Value="{DynamicResource ThemeControlPadding}" />
-        <Setter Property="TabControlAttach.HeaderCornerRadius" Value="{DynamicResource ThemeBorderCornerRadiusNormal}" />
-        <Setter Property="TabControlAttach.HeaderBorderThickness" Value="{DynamicResource ThemeBorderThickness}" />
+        <Setter Property="TabControlAssist.ShowHeaderSeparator" Value="False" />
+        <Setter Property="TabControlAssist.HeaderPadding" Value="{DynamicResource ThemeControlPadding}" />
+        <Setter Property="TabControlAssist.HeaderCornerRadius" Value="{DynamicResource ThemeBorderCornerRadiusNormal}" />
+        <Setter Property="TabControlAssist.HeaderBorderThickness" Value="{DynamicResource ThemeBorderThickness}" />
         <Setter Property="ItemContainerTheme" Value="{StaticResource CardTabItemTheme}" />
         <Setter Property="ItemsPanel">
             <ItemsPanelTemplate>
@@ -172,8 +172,8 @@
                                 BorderBrush="{DynamicResource SynthoraBorderBrush}"
                                 DockPanel.Dock="{TemplateBinding TabStripPlacement}">
                             <ItemsPresenter Name="PART_ItemsPresenter"
-                                            HorizontalAlignment="{TemplateBinding TabControlAttach.HorizontalHeaderAlignment}"
-                                            VerticalAlignment="{TemplateBinding TabControlAttach.VerticalHeaderAlignment}"
+                                            HorizontalAlignment="{TemplateBinding TabControlAssist.HorizontalHeaderAlignment}"
+                                            VerticalAlignment="{TemplateBinding TabControlAssist.VerticalHeaderAlignment}"
                                             ItemsPanel="{TemplateBinding ItemsPanel}" />
                         </Border>
 

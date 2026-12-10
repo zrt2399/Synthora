@@ -31,8 +31,8 @@
 
                                     <ComboBox ItemsSource="{EnumBindingSource IconType}"
                                               SelectedItem="{Binding #LiveBanner.IconType}"
-                                              TextBoxAttach.Header="IconType:"
-                                              TextBoxAttach.HeaderPlacement="Left" />
+                                              TextBoxAssist.Header="IconType:"
+                                              TextBoxAssist.HeaderPlacement="Left" />
                                     <CheckBox Content="IsVisible" IsChecked="{Binding #LiveBanner.IsVisible}" />
                                     <CheckBox Content="ShowIcon" IsChecked="{Binding #LiveBanner.ShowIcon}" />
                                     <CheckBox Content="ShowAccentBar" IsChecked="{Binding #LiveBanner.ShowAccentBar}" />
@@ -56,12 +56,12 @@
 
                                     <TextBox Width="200"
                                              Text="{Binding #LiveBanner.Header}"
-                                             TextBoxAttach.Header="Header:"
-                                             TextBoxAttach.HeaderPlacement="Left" />
+                                             TextBoxAssist.Header="Header:"
+                                             TextBoxAssist.HeaderPlacement="Left" />
                                     <TextBox Width="320"
                                              Text="{Binding #LiveBanner.Content}"
-                                             TextBoxAttach.Header="Content:"
-                                             TextBoxAttach.HeaderPlacement="Left" />
+                                             TextBoxAssist.Header="Content:"
+                                             TextBoxAssist.HeaderPlacement="Left" />
                                 </WrapPanel>
                                 <Banner Name="LiveBanner"
                                         Classes.Border="{Binding #LiveBannerBorder.IsChecked}"

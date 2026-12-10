@@ -38,9 +38,9 @@
 
                     <Panel>
                         <TextBox Name="PART_TextBox"
-                                 Width="{TemplateBinding TextBoxAttach.Width}"
-                                 MinWidth="{TemplateBinding TextBoxAttach.MinWidth}"
-                                 MaxWidth="{TemplateBinding TextBoxAttach.MaxWidth}"
+                                 Width="{TemplateBinding TextBoxAssist.Width}"
+                                 MinWidth="{TemplateBinding TextBoxAssist.MinWidth}"
+                                 MaxWidth="{TemplateBinding TextBoxAssist.MaxWidth}"
                                  Padding="{TemplateBinding Padding}"
                                  VerticalContentAlignment="Center"
                                  Background="{TemplateBinding Background}"
@@ -65,12 +65,12 @@
                                Placement="BottomEdgeAlignedLeft"
                                PlacementTarget="{Binding ElementName=PART_TextBox}"
                                WindowManagerAddShadowHint="False">
-                            <!--  ScrollViewerAttach.IsDisabled="True" fix mouse scrolling triggers parent  -->
+                            <!--  ScrollViewerAssist.IsDisabled="True" fix mouse scrolling triggers parent  -->
                             <SystemShadowChrome MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
                                                 MaxHeight="{TemplateBinding MaxDropDownHeight}"
                                                 BorderBrush="{TemplateBinding BorderBrush}"
                                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                                ScrollViewerAttach.IsDisabled="True">
+                                                ScrollViewerAssist.IsDisabled="True">
                                 <ListBox Name="PART_SelectingItemsControl"
                                          Padding="{DynamicResource ThemeMenuFlyoutPadding}"
                                          Background="Transparent"

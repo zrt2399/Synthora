@@ -4,17 +4,17 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 
-namespace Synthora.Attaches
+namespace Synthora.AttachedProperties
 {
-    public class ScrollViewerAttach
+    public class ScrollViewerAssist
     {
         public static readonly AttachedProperty<Orientation> OrientationProperty =
-            AvaloniaProperty.RegisterAttached<ScrollViewerAttach, AvaloniaObject, Orientation>("Orientation", Orientation.Vertical, inherits: true);
+            AvaloniaProperty.RegisterAttached<ScrollViewerAssist, AvaloniaObject, Orientation>("Orientation", Orientation.Vertical, inherits: true);
 
         public static readonly AttachedProperty<bool> IsDisabledProperty =
-            AvaloniaProperty.RegisterAttached<ScrollViewerAttach, InputElement, bool>("IsDisabled");
+            AvaloniaProperty.RegisterAttached<ScrollViewerAssist, InputElement, bool>("IsDisabled");
 
-        static ScrollViewerAttach()
+        static ScrollViewerAssist()
         {
             OrientationProperty.Changed.AddClassHandler<AvaloniaObject, Orientation>((s, e) => OnOrientationChanged(e));
             IsDisabledProperty.Changed.AddClassHandler<InputElement, bool>((s, e) => OnIsDisabledChanged(e));

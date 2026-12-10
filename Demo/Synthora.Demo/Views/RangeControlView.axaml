@@ -72,7 +72,7 @@
                             TickFrequency="1"
                             TickPlacement="Outside"
                             Value="60" />
-                    <ProgressBar CornerRadiusAttach.IsCircular="True"
+                    <ProgressBar CornerRadiusAssist.IsCircular="True"
                                  ShowProgressText="True"
                                  Value="{Binding #slider.Value}" />
                     <ProgressBar Classes="Secondary"

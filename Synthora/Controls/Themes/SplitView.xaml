@@ -38,7 +38,7 @@
                     <ShadowChrome Background="{TemplateBinding Background}"
                                   BorderBrush="{TemplateBinding BorderBrush}"
                                   BorderThickness="{TemplateBinding BorderThickness}"
-                                  BoxShadow="{TemplateBinding BoxShadowAttach.BoxShadow}"
+                                  BoxShadow="{TemplateBinding BoxShadowAssist.BoxShadow}"
                                   CornerRadius="{TemplateBinding CornerRadius}">
                         <Grid Name="Container">
                             <Grid.ColumnDefinitions>
@@ -119,7 +119,7 @@
                     <ShadowChrome Background="{TemplateBinding Background}"
                                   BorderBrush="{TemplateBinding BorderBrush}"
                                   BorderThickness="{TemplateBinding BorderThickness}"
-                                  BoxShadow="{TemplateBinding BoxShadowAttach.BoxShadow}"
+                                  BoxShadow="{TemplateBinding BoxShadowAssist.BoxShadow}"
                                   CornerRadius="{TemplateBinding CornerRadius}">
                         <Grid Name="Container">
                             <Grid.ColumnDefinitions>
@@ -200,7 +200,7 @@
                     <ShadowChrome Background="{TemplateBinding Background}"
                                   BorderBrush="{TemplateBinding BorderBrush}"
                                   BorderThickness="{TemplateBinding BorderThickness}"
-                                  BoxShadow="{TemplateBinding BoxShadowAttach.BoxShadow}"
+                                  BoxShadow="{TemplateBinding BoxShadowAssist.BoxShadow}"
                                   CornerRadius="{TemplateBinding CornerRadius}">
                         <Grid Name="Container">
                             <Grid.RowDefinitions>
@@ -281,7 +281,7 @@
                     <ShadowChrome Background="{TemplateBinding Background}"
                                   BorderBrush="{TemplateBinding BorderBrush}"
                                   BorderThickness="{TemplateBinding BorderThickness}"
-                                  BoxShadow="{TemplateBinding BoxShadowAttach.BoxShadow}"
+                                  BoxShadow="{TemplateBinding BoxShadowAssist.BoxShadow}"
                                   CornerRadius="{TemplateBinding CornerRadius}">
                         <Grid Name="Container">
                             <Grid.RowDefinitions>
@@ -490,7 +490,7 @@
         </Style>
         <Style Selector="^.Shadow">
             <Setter Property="ClipToBounds" Value="False" />
-            <Setter Property="BoxShadowAttach.BoxShadow" Value="{DynamicResource DefaultBoxShadow}" />
+            <Setter Property="BoxShadowAssist.BoxShadow" Value="{DynamicResource DefaultBoxShadow}" />
         </Style>
     </ControlTheme>
 

@@ -23,12 +23,12 @@
                 <CheckBox Name="Secondary">Secondary</CheckBox>
                 <ComboBox ItemsSource="{EnumBindingSource SplitViewDisplayMode}"
                           SelectedItem="{Binding #SplitView.DisplayMode}"
-                          TextBoxAttach.Header="SplitViewDisplayMode:"
-                          TextBoxAttach.HeaderPlacement="Left" />
+                          TextBoxAssist.Header="SplitViewDisplayMode:"
+                          TextBoxAssist.HeaderPlacement="Left" />
                 <ComboBox ItemsSource="{EnumBindingSource SplitViewPanePlacement}"
                           SelectedItem="{Binding #SplitView.PanePlacement}"
-                          TextBoxAttach.Header="SplitViewPanePlacement:"
-                          TextBoxAttach.HeaderPlacement="Left" />
+                          TextBoxAssist.Header="SplitViewPanePlacement:"
+                          TextBoxAssist.HeaderPlacement="Left" />
             </WrapPanel>
             <SplitView Name="SplitView"
                        CompactPaneLength="60"
@@ -37,7 +37,7 @@
                 <SplitView.Pane>
                     <StackPanel VerticalAlignment="Top" Spacing="10">
                         <ToggleButton BorderThickness="0"
-                                      ButtonAttach.ShowShadowOnInteraction="False"
+                                      ButtonAssist.ShowShadowOnInteraction="False"
                                       Content="{materialIcons:MaterialIconExt Kind=Menu}"
                                       CornerRadius="0"
                                       IsChecked="{Binding $parent[SplitView].IsPaneOpen}" />

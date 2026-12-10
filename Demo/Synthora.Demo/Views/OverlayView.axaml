@@ -33,8 +33,8 @@
                             </WrapPanel.Styles>
                             <ComboBox ItemsSource="{EnumBindingSource NotificationPosition}"
                                       SelectedItem="{Binding NotificationPosition}"
-                                      TextBoxAttach.Header="NotificationPosition:"
-                                      TextBoxAttach.HeaderPlacement="Left" />
+                                      TextBoxAssist.Header="NotificationPosition:"
+                                      TextBoxAssist.HeaderPlacement="Left" />
                             <Button Classes="Primary" Theme="{StaticResource SolidButtonTheme}">Information</Button>
                             <Button Classes="Success" Theme="{StaticResource SolidButtonTheme}">Success</Button>
                             <Button Classes="Warning" Theme="{StaticResource SolidButtonTheme}">Warning</Button>
@@ -61,8 +61,8 @@
                             </WrapPanel.Styles>
                             <ComboBox ItemsSource="{EnumBindingSource PlacementMode}"
                                       SelectedItem="{Binding MessageTipPlacement}"
-                                      TextBoxAttach.Header="PlacementMode:"
-                                      TextBoxAttach.HeaderPlacement="Left" />
+                                      TextBoxAssist.Header="PlacementMode:"
+                                      TextBoxAssist.HeaderPlacement="Left" />
                             <Button Classes="Primary" Theme="{StaticResource SolidButtonTheme}">Show</Button>
                             <Button Classes="Question" Theme="{StaticResource SolidButtonTheme}">ShowQuestion</Button>
                             <Button Classes="Success" Theme="{StaticResource SolidButtonTheme}">ShowSuccess</Button>
@@ -85,13 +85,13 @@
                                 <Style Selector="Button">
                                     <Setter Property="Command" Value="{Binding ShowAlertDialog}" />
                                     <Setter Property="CommandParameter" Value="{Binding $self.Content}" />
-                                    <Setter Property="CornerRadiusAttach.IsCircular" Value="True" />
+                                    <Setter Property="CornerRadiusAssist.IsCircular" Value="True" />
                                 </Style>
                             </WrapPanel.Styles>
                             <ComboBox ItemsSource="{EnumBindingSource overlays:DialogButton}"
                                       SelectedItem="{Binding DialogButton}"
-                                      TextBoxAttach.Header="DialogButton:"
-                                      TextBoxAttach.HeaderPlacement="Left" />
+                                      TextBoxAssist.Header="DialogButton:"
+                                      TextBoxAssist.HeaderPlacement="Left" />
                             <Button Classes="Primary" Theme="{StaticResource SolidButtonTheme}">Information</Button>
                             <Button Classes="Question" Theme="{StaticResource SolidButtonTheme}">Question</Button>
                             <Button Classes="Success" Theme="{StaticResource SolidButtonTheme}">Success</Button>

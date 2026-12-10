@@ -1,7 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
-using Synthora.Attaches;
+using Synthora.AttachedProperties;
 using Synthora.Interop;
 using System;
 
@@ -80,7 +80,7 @@ namespace Synthora.Controls
 
         private void Window_PropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
         {
-            if (e.Property == WindowAttach.UseTopBorderFallbackProperty ||
+            if (e.Property == WindowAssist.UseTopBorderFallbackProperty ||
                 e.Property == WindowBase.IsActiveProperty ||
                 e.Property == Window.WindowStateProperty ||
                 e.Property == Window.WindowDecorationsProperty ||
@@ -98,7 +98,7 @@ namespace Synthora.Controls
             var window = Window;
             IsVisible = window != null &&
                 Win32Interop.IsWindows10 &&
-                WindowAttach.GetUseTopBorderFallback(window) &&
+                WindowAssist.GetUseTopBorderFallback(window) &&
                 window.ExtendClientAreaToDecorationsHint &&
                 window.IsExtendedIntoWindowDecorations &&
                 window.WindowDecorations == WindowDecorations.Full &&

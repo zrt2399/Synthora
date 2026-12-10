@@ -12,7 +12,7 @@
 
     <UserControl.Styles>
         <Style Selector="Expander.WithoutShadow">
-            <Setter Property="BoxShadowAttach.BoxShadow" Value="none" />
+            <Setter Property="BoxShadowAssist.BoxShadow" Value="none" />
         </Style>
     </UserControl.Styles>
 

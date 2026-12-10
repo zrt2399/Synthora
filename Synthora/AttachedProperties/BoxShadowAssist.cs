@@ -2,12 +2,12 @@
 using Avalonia.Controls;
 using Avalonia.Media;
 
-namespace Synthora.Attaches
+namespace Synthora.AttachedProperties
 {
-    public class BoxShadowAttach
+    public class BoxShadowAssist
     {
         public static readonly AttachedProperty<BoxShadows> BoxShadowProperty =
-            AvaloniaProperty.RegisterAttached<BoxShadowAttach, Control, BoxShadows>("BoxShadow");
+            AvaloniaProperty.RegisterAttached<BoxShadowAssist, Control, BoxShadows>("BoxShadow");
 
         public static BoxShadows GetBoxShadow(Control obj) => obj.GetValue(BoxShadowProperty);
         public static void SetBoxShadow(Control obj, BoxShadows value) => obj.SetValue(BoxShadowProperty, value);

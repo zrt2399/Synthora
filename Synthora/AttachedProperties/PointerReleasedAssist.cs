@@ -1,40 +1,24 @@
-using System;
 using System.Windows.Input;
 using Avalonia;
 using Avalonia.Input;
 
-namespace Synthora.Attaches
+namespace Synthora.AttachedProperties
 {
-    [Flags]
-    public enum PointerButtons
-    {
-        None = 0,
-        Left = 1,
-        Middle = 1 << 1,
-        Right = 1 << 2,
-        XButton1 = 1 << 3,
-        XButton2 = 1 << 4,
-        BarrelButton = 1 << 5
-    }
-
-    public class PointerPressedAttach
+    public class PointerReleasedAssist
     {
         public static readonly AttachedProperty<string?> IgnoredSourceTypesProperty =
-            AvaloniaProperty.RegisterAttached<PointerPressedAttach, InputElement, string?>("IgnoredSourceTypes");
+            AvaloniaProperty.RegisterAttached<PointerReleasedAssist, InputElement, string?>("IgnoredSourceTypes");
 
         public static readonly AttachedProperty<PointerButtons> ButtonsProperty =
-            AvaloniaProperty.RegisterAttached<PointerPressedAttach, InputElement, PointerButtons>("Buttons", PointerButtons.Left);
-
-        public static readonly AttachedProperty<int> ClickCountProperty =
-            AvaloniaProperty.RegisterAttached<PointerPressedAttach, InputElement, int>("ClickCount", 1);
+            AvaloniaProperty.RegisterAttached<PointerReleasedAssist, InputElement, PointerButtons>("Buttons", PointerButtons.Left);
 
         public static readonly AttachedProperty<ICommand?> CommandProperty =
-            AvaloniaProperty.RegisterAttached<PointerPressedAttach, InputElement, ICommand?>("Command");
+            AvaloniaProperty.RegisterAttached<PointerReleasedAssist, InputElement, ICommand?>("Command");
 
         public static readonly AttachedProperty<object?> CommandParameterProperty =
-            AvaloniaProperty.RegisterAttached<PointerPressedAttach, InputElement, object?>("CommandParameter");
+            AvaloniaProperty.RegisterAttached<PointerReleasedAssist, InputElement, object?>("CommandParameter");
 
-        static PointerPressedAttach()
+        static PointerReleasedAssist()
         {
             CommandProperty.Changed.AddClassHandler<InputElement, ICommand?>((s, e) => OnCommandChanged(e));
         }
@@ -44,9 +28,6 @@ namespace Synthora.Attaches
 
         public static PointerButtons GetButtons(InputElement element) => element.GetValue(ButtonsProperty);
         public static void SetButtons(InputElement element, PointerButtons value) => element.SetValue(ButtonsProperty, value);
-
-        public static int GetClickCount(InputElement element) => element.GetValue(ClickCountProperty);
-        public static void SetClickCount(InputElement element, int value) => element.SetValue(ClickCountProperty, value);
 
         public static ICommand? GetCommand(InputElement element) => element.GetValue(CommandProperty);
         public static void SetCommand(InputElement element, ICommand? value) => element.SetValue(CommandProperty, value);
@@ -61,16 +42,16 @@ namespace Synthora.Attaches
                 return;
             }
 
-            inputElement.RemoveHandler(InputElement.PointerPressedEvent, InputElement_PointerPressed);
+            inputElement.RemoveHandler(InputElement.PointerReleasedEvent, InputElement_PointerReleased);
             if (e.NewValue.Value != null)
             {
-                inputElement.AddHandler(InputElement.PointerPressedEvent, InputElement_PointerPressed, handledEventsToo: true);
+                inputElement.AddHandler(InputElement.PointerReleasedEvent, InputElement_PointerReleased, handledEventsToo: true);
             }
         }
 
-        private static void InputElement_PointerPressed(object? sender, PointerPressedEventArgs e)
+        private static void InputElement_PointerReleased(object? sender, PointerReleasedEventArgs e)
         {
-            if (sender is InputElement inputElement && e.ClickCount == GetClickCount(inputElement))
+            if (sender is InputElement inputElement)
             {
                 var ignoredSourceTypes = GetIgnoredSourceTypes(inputElement);
                 if (!string.IsNullOrEmpty(ignoredSourceTypes))
@@ -85,32 +66,26 @@ namespace Synthora.Attaches
                     }
                 }
 
-                var pointerPoint = e.GetCurrentPoint(inputElement).Properties;
-
                 var command = GetCommand(inputElement);
                 var commandParameter = GetCommandParameter(inputElement);
                 var buttons = GetButtons(inputElement);
-                if ((buttons & PointerButtons.Left) != 0 && pointerPoint.IsLeftButtonPressed)
+                if ((buttons & PointerButtons.Left) != 0 && e.InitialPressMouseButton == MouseButton.Left)
                 {
                     command?.Execute(commandParameter);
                 }
-                if ((buttons & PointerButtons.Right) != 0 && pointerPoint.IsRightButtonPressed)
+                if ((buttons & PointerButtons.Right) != 0 && e.InitialPressMouseButton == MouseButton.Right)
                 {
                     command?.Execute(commandParameter);
                 }
-                if ((buttons & PointerButtons.Middle) != 0 && pointerPoint.IsMiddleButtonPressed)
+                if ((buttons & PointerButtons.Middle) != 0 && e.InitialPressMouseButton == MouseButton.Middle)
                 {
                     command?.Execute(commandParameter);
                 }
-                if ((buttons & PointerButtons.XButton1) != 0 && pointerPoint.IsXButton1Pressed)
+                if ((buttons & PointerButtons.XButton1) != 0 && e.InitialPressMouseButton == MouseButton.XButton1)
                 {
                     command?.Execute(commandParameter);
                 }
-                if ((buttons & PointerButtons.XButton2) != 0 && pointerPoint.IsXButton2Pressed)
-                {
-                    command?.Execute(commandParameter);
-                }
-                if ((buttons & PointerButtons.BarrelButton) != 0 && pointerPoint.IsBarrelButtonPressed)
+                if ((buttons & PointerButtons.XButton2) != 0 && e.InitialPressMouseButton == MouseButton.XButton2)
                 {
                     command?.Execute(commandParameter);
                 }

@@ -31,7 +31,7 @@
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Padding" Value="{DynamicResource ThemeControlPadding}" />
         <Setter Property="Focusable" Value="True" />
-        <Setter Property="DropDownButtonAttach.DropDownIcon" Value="{StaticResource DropDownButtonIcon}" />
+        <Setter Property="DropDownButtonAssist.DropDownIcon" Value="{StaticResource DropDownButtonIcon}" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Panel>
@@ -44,7 +44,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderThickness="{TemplateBinding BorderThickness,
                                                                   Converter={StaticResource PrimaryButtonBorderThicknessMultiplier}}"
-                                ButtonAttach.ShowShadowOnInteraction="False"
+                                ButtonAssist.ShowShadowOnInteraction="False"
                                 Command="{TemplateBinding Command}"
                                 CommandParameter="{TemplateBinding CommandParameter}"
                                 Content="{TemplateBinding Content}"
@@ -71,13 +71,13 @@
                                 Grid.Column="2"
                                 Padding="{TemplateBinding Padding}"
                                 Background="{TemplateBinding Background}"
-                                ButtonAttach.ShowShadowOnInteraction="False"
+                                ButtonAssist.ShowShadowOnInteraction="False"
                                 CornerRadius="{TemplateBinding CornerRadius,
                                                                Converter={StaticResource SecondaryButtonBorderFilter}}"
                                 Focusable="False"
                                 Foreground="{TemplateBinding Foreground}"
                                 KeyboardNavigation.IsTabStop="False">
-                            <ContentPresenter Name="SecondaryContentPresenter" Content="{TemplateBinding DropDownButtonAttach.DropDownIcon}" />
+                            <ContentPresenter Name="SecondaryContentPresenter" Content="{TemplateBinding DropDownButtonAssist.DropDownIcon}" />
                         </Button>
                     </Grid>
 
@@ -93,7 +93,7 @@
             </ControlTemplate>
         </Setter>
 
-        <Style Selector="^[(DropDownButtonAttach.DropDownIconAnimationEnabled)=True] /template/ ContentPresenter#SecondaryContentPresenter">
+        <Style Selector="^[(DropDownButtonAssist.DropDownIconAnimationEnabled)=True] /template/ ContentPresenter#SecondaryContentPresenter">
             <Setter Property="Transitions">
                 <Transitions>
                     <TransformOperationsTransition Easing="CubicEaseInOut"
@@ -112,13 +112,13 @@
             <Setter Property="BorderThickness" Value="{TemplateBinding BorderThickness}" />
         </Style>
 
-        <Style Selector="^[(DropDownButtonAttach.DropDownIconAnimationEnabled)=True]:flyout-open">
+        <Style Selector="^[(DropDownButtonAssist.DropDownIconAnimationEnabled)=True]:flyout-open">
             <Style Selector="^ /template/ ContentPresenter#SecondaryContentPresenter">
                 <Setter Property="RenderTransform" Value="rotate(180deg)" />
             </Style>
         </Style>
         <Style Selector="^:focus,^:pointerover">
-            <Style Selector="^[(ButtonAttach.ShowShadowOnInteraction)=True]">
+            <Style Selector="^[(ButtonAssist.ShowShadowOnInteraction)=True]">
                 <Setter Property="ClipToBounds" Value="False" />
                 <Style Selector="^ /template/ Border#RootBorder">
                     <Setter Property="BoxShadow" Value="{TemplateBinding BorderBrush, Converter={x:Static SynthoraConverters.BoxShadow}, ConverterParameter={x:Static BoxShadowConverter.ButtonPointerOverParameter}}" />

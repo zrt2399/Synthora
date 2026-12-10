@@ -231,13 +231,13 @@
                                             </StackPanel>
 
                                             <WrapPanel ItemSpacing="12" LineSpacing="12">
-                                                <SplitButton DropDownButtonAttach.DropDownIconAnimationEnabled="False">
+                                                <SplitButton DropDownButtonAssist.DropDownIconAnimationEnabled="False">
                                                     Publish
-                                                    <DropDownButtonAttach.DropDownIcon>
+                                                    <DropDownButtonAssist.DropDownIcon>
                                                         <PathIcon Width="12"
                                                                   Height="12"
                                                                   Data="{DynamicResource EllipsisData}" />
-                                                    </DropDownButtonAttach.DropDownIcon>
+                                                    </DropDownButtonAssist.DropDownIcon>
                                                     <SplitButton.Flyout>
                                                         <MenuFlyout Placement="BottomEdgeAlignedLeft">
                                                             <MenuItem GroupName="PublishGroupName"
@@ -318,17 +318,17 @@
                         <TextBox Height="86"
                                  AcceptsReturn="True"
                                  Text="A polished component library should feel exciting before you even click into the dedicated demo pages."
-                                 TextBoxAttach.Header="Description" />
-                        <ComboBox SelectedIndex="0" TextBoxAttach.Header="Platform">
+                                 TextBoxAssist.Header="Description" />
+                        <ComboBox SelectedIndex="0" TextBoxAssist.Header="Platform">
                             <ComboBoxItem>Windows</ComboBoxItem>
                             <ComboBoxItem>macOS</ComboBoxItem>
                             <ComboBoxItem>Linux</ComboBoxItem>
                         </ComboBox>
                         <Grid ColumnDefinitions="*,12,*">
-                            <ButtonSpinner Grid.Column="0" TextBoxAttach.Header="Quick value">1280</ButtonSpinner>
+                            <ButtonSpinner Grid.Column="0" TextBoxAssist.Header="Quick value">1280</ButtonSpinner>
                             <NumericUpDown Grid.Column="2"
                                            Increment="1"
-                                           TextBoxAttach.Header="Density"
+                                           TextBoxAssist.Header="Density"
                                            Value="12" />
                         </Grid>
                         <SelectableTextBlock Classes="muted">Selectable text matters when samples turn into real documentation.</SelectableTextBlock>
@@ -369,7 +369,7 @@
                         </WrapPanel>
                         <ListBox AutoScrollToSelectedItem="False"
                                  Classes="Secondary"
-                                 CornerRadiusAttach.IsCircular="True"
+                                 CornerRadiusAssist.IsCircular="True"
                                  Theme="{StaticResource SegmentedListBoxTheme}">
                             <ListBoxItem IsSelected="True">macOS</ListBoxItem>
                             <ListBoxItem>Windows</ListBoxItem>
@@ -435,8 +435,8 @@
                             <TextBlock Classes="sectionLabel" Text="DATE &amp; TIME" />
                         </StackPanel>
 
-                        <DatePicker TextBoxAttach.Header="Date picker" />
-                        <TimePicker TextBoxAttach.Header="Launch time" UseSeconds="True" />
+                        <DatePicker TextBoxAssist.Header="Date picker" />
+                        <TimePicker TextBoxAssist.Header="Launch time" UseSeconds="True" />
                         <Calendar SelectionMode="SingleRange" />
                     </StackPanel>
                 </Border>

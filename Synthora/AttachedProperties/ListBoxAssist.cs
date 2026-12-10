@@ -8,22 +8,22 @@ using Avalonia.Data;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 
-namespace Synthora.Attaches
+namespace Synthora.AttachedProperties
 {
-    public class ListBoxAttach
+    public class ListBoxAssist
     {
         private static readonly ConditionalWeakTable<object, WeakReference<ListBox>> CollectionToListBoxMap = [];
 
-        static ListBoxAttach()
+        static ListBoxAssist()
         {
             AutoScrollToEndProperty.Changed.AddClassHandler<ListBox, bool>((s, e) => OnAutoScrollToEndChanged(e));
         }
 
         public static readonly AttachedProperty<bool> AutoScrollToEndProperty =
-            AvaloniaProperty.RegisterAttached<ListBoxAttach, ListBox, bool>("AutoScrollToEnd");
+            AvaloniaProperty.RegisterAttached<ListBoxAssist, ListBox, bool>("AutoScrollToEnd");
 
         public static readonly AttachedProperty<bool> IgnoreAutoScrollOnPointerOverProperty =
-            AvaloniaProperty.RegisterAttached<ListBoxAttach, ListBox, bool>("IgnoreAutoScrollOnPointerOver");
+            AvaloniaProperty.RegisterAttached<ListBoxAssist, ListBox, bool>("IgnoreAutoScrollOnPointerOver");
 
         public static bool GetAutoScrollToEnd(ListBox obj) => obj.GetValue(AutoScrollToEndProperty);
         public static void SetAutoScrollToEnd(ListBox obj, bool value) => obj.SetValue(AutoScrollToEndProperty, value);
@@ -35,7 +35,7 @@ namespace Synthora.Attaches
         {
             if (notifyCollectionChanged != null)
             {
-                notifyCollectionChanged.CollectionChanged -= ListBoxAttach_CollectionChanged;
+                notifyCollectionChanged.CollectionChanged -= ListBoxAssist_CollectionChanged;
                 CollectionToListBoxMap.Remove(notifyCollectionChanged);
             }
         }
@@ -63,7 +63,7 @@ namespace Synthora.Attaches
                 if (e.NewValue.Value)
                 {
                     CollectionToListBoxMap.AddOrUpdate(notifyCollectionChanged, new WeakReference<ListBox>(listBox));
-                    notifyCollectionChanged.CollectionChanged += ListBoxAttach_CollectionChanged;
+                    notifyCollectionChanged.CollectionChanged += ListBoxAssist_CollectionChanged;
                 }
             }
         }
@@ -84,7 +84,7 @@ namespace Synthora.Attaches
             }
         }
 
-        private static void ListBoxAttach_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        private static void ListBoxAssist_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             if (sender != null && CollectionToListBoxMap.TryGetValue(sender, out var listBox) && e.Action == NotifyCollectionChangedAction.Add)
             {

@@ -5,20 +5,20 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 
-namespace Synthora.Attaches
+namespace Synthora.AttachedProperties
 {
-    public class FocusAttach
+    public class FocusAssist
     {
         public static readonly AttachedProperty<bool> IsFocusedProperty =
-            AvaloniaProperty.RegisterAttached<FocusAttach, InputElement, bool>("IsFocused");
+            AvaloniaProperty.RegisterAttached<FocusAssist, InputElement, bool>("IsFocused");
 
         public static readonly AttachedProperty<bool> FocusOnLoadedProperty =
-            AvaloniaProperty.RegisterAttached<FocusAttach, Control, bool>("FocusOnLoaded");
+            AvaloniaProperty.RegisterAttached<FocusAssist, Control, bool>("FocusOnLoaded");
 
         public static readonly AttachedProperty<DispatcherPriority> FocusPriorityProperty =
-            AvaloniaProperty.RegisterAttached<FocusAttach, InputElement, DispatcherPriority>("FocusPriority", DispatcherPriority.Loaded);
+            AvaloniaProperty.RegisterAttached<FocusAssist, InputElement, DispatcherPriority>("FocusPriority", DispatcherPriority.Loaded);
 
-        static FocusAttach()
+        static FocusAssist()
         {
             IsFocusedProperty.Changed.AddClassHandler<InputElement, bool>((s, e) => OnIsFocusedChanged(e));
             FocusOnLoadedProperty.Changed.AddClassHandler<InputElement, bool>((s, e) => OnFocusOnLoadedChanged(e));

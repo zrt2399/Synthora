@@ -224,13 +224,13 @@
                     <HeaderPresenter />
 
                     <ShadowChrome Name="FocusTarget"
-                                  Width="{TemplateBinding TextBoxAttach.Width}"
-                                  MinWidth="{TemplateBinding TextBoxAttach.MinWidth}"
-                                  MaxWidth="{TemplateBinding TextBoxAttach.MaxWidth}"
+                                  Width="{TemplateBinding TextBoxAssist.Width}"
+                                  MinWidth="{TemplateBinding TextBoxAssist.MinWidth}"
+                                  MaxWidth="{TemplateBinding TextBoxAssist.MaxWidth}"
                                   Background="{TemplateBinding Background}"
                                   BorderBrush="{TemplateBinding BorderBrush}"
                                   BorderThickness="{TemplateBinding BorderThickness}"
-                                  BoxShadow="{TemplateBinding BoxShadowAttach.BoxShadow}"
+                                  BoxShadow="{TemplateBinding BoxShadowAssist.BoxShadow}"
                                   CornerRadius="{TemplateBinding CornerRadius}"
                                   TemplatedControl.IsTemplateFocusTarget="True">
                         <DockPanel Margin="{TemplateBinding Padding}">

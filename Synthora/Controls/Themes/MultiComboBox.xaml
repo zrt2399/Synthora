@@ -12,22 +12,22 @@
         <Setter Property="Padding" Value="{DynamicResource ThemeControlPadding}" />
         <Setter Property="PlaceholderForeground" Value="{DynamicResource ThemeForegroundBrush}" />
         <Setter Property="Focusable" Value="True" />
-        <Setter Property="ComboBoxAttach.PopupCornerRadius" Value="{DynamicResource ThemeBorderCornerRadiusLarge}" />
-        <Setter Property="ComboBoxAttach.PopupBorderThickness" Value="{Binding $self.BorderThickness}" />
-        <Setter Property="ComboBoxAttach.PopupPadding" Value="{DynamicResource ThemeMenuFlyoutPadding}" />
+        <Setter Property="ComboBoxAssist.PopupCornerRadius" Value="{DynamicResource ThemeBorderCornerRadiusLarge}" />
+        <Setter Property="ComboBoxAssist.PopupBorderThickness" Value="{Binding $self.BorderThickness}" />
+        <Setter Property="ComboBoxAssist.PopupPadding" Value="{DynamicResource ThemeMenuFlyoutPadding}" />
         <Setter Property="Template">
             <ControlTemplate>
                 <DockPanel>
                     <HeaderPresenter />
 
                     <ShadowChrome Name="FocusTarget"
-                                  Width="{TemplateBinding TextBoxAttach.Width}"
-                                  MinWidth="{TemplateBinding TextBoxAttach.MinWidth}"
-                                  MaxWidth="{TemplateBinding TextBoxAttach.MaxWidth}"
+                                  Width="{TemplateBinding TextBoxAssist.Width}"
+                                  MinWidth="{TemplateBinding TextBoxAssist.MinWidth}"
+                                  MaxWidth="{TemplateBinding TextBoxAssist.MaxWidth}"
                                   Background="{TemplateBinding Background}"
                                   BorderBrush="{TemplateBinding BorderBrush}"
                                   BorderThickness="{TemplateBinding BorderThickness}"
-                                  BoxShadow="{TemplateBinding BoxShadowAttach.BoxShadow}"
+                                  BoxShadow="{TemplateBinding BoxShadowAssist.BoxShadow}"
                                   CornerRadius="{TemplateBinding CornerRadius}"
                                   TemplatedControl.IsTemplateFocusTarget="True">
                         <Grid ColumnDefinitions="*,Auto,Auto">
@@ -79,8 +79,8 @@
                                 <SystemShadowChrome MinWidth="{Binding Bounds.Width, ElementName=FocusTarget}"
                                                     MaxHeight="{TemplateBinding MaxDropDownHeight}"
                                                     BorderBrush="{TemplateBinding BorderBrush}"
-                                                    BorderThickness="{TemplateBinding ComboBoxAttach.PopupBorderThickness}"
-                                                    CornerRadius="{TemplateBinding ComboBoxAttach.PopupCornerRadius}">
+                                                    BorderThickness="{TemplateBinding ComboBoxAssist.PopupBorderThickness}"
+                                                    CornerRadius="{TemplateBinding ComboBoxAssist.PopupCornerRadius}">
                                     <Grid RowDefinitions="Auto,*,Auto">
                                         <ContentPresenter Content="{TemplateBinding PopupTopContent}" />
 
@@ -98,7 +98,7 @@
                                                           IsVisible="{Binding !#EmptyBox.IsVisible}"
                                                           VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}">
                                                 <ItemsPresenter Name="PART_ItemsPresenter"
-                                                                Margin="{TemplateBinding ComboBoxAttach.PopupPadding}"
+                                                                Margin="{TemplateBinding ComboBoxAssist.PopupPadding}"
                                                                 ItemsPanel="{TemplateBinding ItemsPanel}" />
                                             </ScrollViewer>
                                         </Panel>

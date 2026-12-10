@@ -5,7 +5,7 @@
 
     <Design.PreviewWith>
         <Border Width="400" Height="400">
-            <TabbedPage TabControlAttach.ShowHeaderSeparator="False" TabPlacement="Bottom">
+            <TabbedPage TabControlAssist.ShowHeaderSeparator="False" TabPlacement="Bottom">
                 <ContentPage Header="Home">
                     <TextBlock HorizontalAlignment="Center"
                                VerticalAlignment="Center"
@@ -221,8 +221,8 @@
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{TemplateBinding CornerRadius}"
                             ItemContainerTheme="{StaticResource TabbedPageTabItemTheme}"
-                            TabControlAttach.ShowHeaderSeparator="{TemplateBinding TabControlAttach.ShowHeaderSeparator}"
-                            TabControlAttach.ShowHeaderShadow="{TemplateBinding TabControlAttach.ShowHeaderShadow}"
+                            TabControlAssist.ShowHeaderSeparator="{TemplateBinding TabControlAssist.ShowHeaderSeparator}"
+                            TabControlAssist.ShowHeaderShadow="{TemplateBinding TabControlAssist.ShowHeaderShadow}"
                             Theme="{StaticResource TabbedPageTabControlTheme}">
                     <TabControl.Styles>
                         <Style Selector="TabbedPage.Secondary TabItem:selected">

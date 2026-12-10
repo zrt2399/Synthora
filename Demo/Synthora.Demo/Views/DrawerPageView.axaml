@@ -22,8 +22,8 @@
                 <ComboBox Name="drawerLayoutBehavior"
                           ItemsSource="{EnumBindingSource DrawerLayoutBehavior}"
                           SelectedItem="{Binding #drawerPage.DrawerLayoutBehavior}"
-                          TextBoxAttach.Header="DrawerLayoutBehavior:"
-                          TextBoxAttach.HeaderPlacement="Left" />
+                          TextBoxAssist.Header="DrawerLayoutBehavior:"
+                          TextBoxAssist.HeaderPlacement="Left" />
             </WrapPanel>
             <DrawerPage Name="drawerPage" Header="DrawerPage">
                 <DrawerPage.Drawer>

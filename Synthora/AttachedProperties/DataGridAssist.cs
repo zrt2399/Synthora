@@ -10,13 +10,13 @@ using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Threading;
 
-namespace Synthora.Attaches
+namespace Synthora.AttachedProperties
 {
-    public class DataGridAttach
+    public class DataGridAssist
     {
         private static readonly ConditionalWeakTable<object, WeakReference<DataGrid>> CollectionToDataGridMap = [];
 
-        static DataGridAttach()
+        static DataGridAssist()
         {
             AutoScrollToEndProperty.Changed.AddClassHandler<DataGrid, bool>((s, e) => OnAutoScrollToEndChanged(e));
             SelectedItemsSyncEnabledProperty.Changed.AddClassHandler<DataGrid, bool>((s, e) => OnSelectedItemsSyncEnabledChanged(e));
@@ -25,22 +25,22 @@ namespace Synthora.Attaches
         }
 
         public static readonly AttachedProperty<IList?> SelectedItemsProperty =
-            AvaloniaProperty.RegisterAttached<DataGridAttach, DataGrid, IList?>("SelectedItems", defaultBindingMode: BindingMode.TwoWay);
+            AvaloniaProperty.RegisterAttached<DataGridAssist, DataGrid, IList?>("SelectedItems", defaultBindingMode: BindingMode.TwoWay);
 
         public static readonly AttachedProperty<bool> SelectedItemsSyncEnabledProperty =
-            AvaloniaProperty.RegisterAttached<DataGridAttach, DataGrid, bool>("SelectedItemsSyncEnabled");
+            AvaloniaProperty.RegisterAttached<DataGridAssist, DataGrid, bool>("SelectedItemsSyncEnabled");
 
         public static readonly AttachedProperty<object?> ScrollIntoItemProperty =
-            AvaloniaProperty.RegisterAttached<DataGridAttach, DataGrid, object?>("ScrollIntoItem");
+            AvaloniaProperty.RegisterAttached<DataGridAssist, DataGrid, object?>("ScrollIntoItem");
 
         public static readonly AttachedProperty<bool> AutoScrollToEndProperty =
-            AvaloniaProperty.RegisterAttached<DataGridAttach, DataGrid, bool>("AutoScrollToEnd");
+            AvaloniaProperty.RegisterAttached<DataGridAssist, DataGrid, bool>("AutoScrollToEnd");
 
         public static readonly AttachedProperty<bool> IgnoreAutoScrollOnPointerOverProperty =
-            AvaloniaProperty.RegisterAttached<DataGridAttach, DataGrid, bool>("IgnoreAutoScrollOnPointerOver");
+            AvaloniaProperty.RegisterAttached<DataGridAssist, DataGrid, bool>("IgnoreAutoScrollOnPointerOver");
 
         public static readonly AttachedProperty<bool?> IsAllExpandedProperty =
-            AvaloniaProperty.RegisterAttached<DataGridAttach, DataGrid, bool?>("IsAllExpanded");
+            AvaloniaProperty.RegisterAttached<DataGridAssist, DataGrid, bool?>("IsAllExpanded");
 
         public static IList? GetSelectedItems(DataGrid obj) => obj.GetValue(SelectedItemsProperty);
         public static void SetSelectedItems(DataGrid obj, IList? value) => obj.SetValue(SelectedItemsProperty, value);
@@ -95,7 +95,7 @@ namespace Synthora.Attaches
         {
             if (notifyCollectionChanged != null)
             {
-                notifyCollectionChanged.CollectionChanged -= DataGridAttach_CollectionChanged;
+                notifyCollectionChanged.CollectionChanged -= DataGridAssist_CollectionChanged;
                 CollectionToDataGridMap.Remove(notifyCollectionChanged);
             }
         }
@@ -123,7 +123,7 @@ namespace Synthora.Attaches
                 if (e.NewValue.Value)
                 {
                     CollectionToDataGridMap.AddOrUpdate(notifyCollectionChanged, new WeakReference<DataGrid>(dataGrid));
-                    notifyCollectionChanged.CollectionChanged += DataGridAttach_CollectionChanged;
+                    notifyCollectionChanged.CollectionChanged += DataGridAssist_CollectionChanged;
                 }
             }
         }
@@ -144,7 +144,7 @@ namespace Synthora.Attaches
             }
         }
 
-        private static void DataGridAttach_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        private static void DataGridAssist_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             if (sender != null && CollectionToDataGridMap.TryGetValue(sender, out var dataGrid))
             {

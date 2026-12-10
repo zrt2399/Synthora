@@ -3,23 +3,23 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 
-namespace Synthora.Attaches
+namespace Synthora.AttachedProperties
 {
-    public class ComboBoxAttach
+    public class ComboBoxAssist
     {
         public static readonly AttachedProperty<CornerRadius> PopupCornerRadiusProperty =
-            AvaloniaProperty.RegisterAttached<ComboBoxAttach, Control, CornerRadius>("PopupCornerRadius");
+            AvaloniaProperty.RegisterAttached<ComboBoxAssist, Control, CornerRadius>("PopupCornerRadius");
 
         public static readonly AttachedProperty<Thickness> PopupBorderThicknessProperty =
-            AvaloniaProperty.RegisterAttached<ComboBoxAttach, Control, Thickness>("PopupBorderThickness");
+            AvaloniaProperty.RegisterAttached<ComboBoxAssist, Control, Thickness>("PopupBorderThickness");
 
         public static readonly AttachedProperty<Thickness> PopupPaddingProperty =
-            AvaloniaProperty.RegisterAttached<ComboBoxAttach, Control, Thickness>("PopupPadding");
+            AvaloniaProperty.RegisterAttached<ComboBoxAssist, Control, Thickness>("PopupPadding");
 
         public static readonly AttachedProperty<bool> UsePopupPaddingForBringIntoViewProperty =
-            AvaloniaProperty.RegisterAttached<ComboBoxAttach, Control, bool>("UsePopupPaddingForBringIntoView");
+            AvaloniaProperty.RegisterAttached<ComboBoxAssist, Control, bool>("UsePopupPaddingForBringIntoView");
 
-        static ComboBoxAttach()
+        static ComboBoxAssist()
         {
             UsePopupPaddingForBringIntoViewProperty.Changed.AddClassHandler<InputElement, bool>((s, e) => OnUsePopupPaddingForBringIntoViewChanged(e));
         }

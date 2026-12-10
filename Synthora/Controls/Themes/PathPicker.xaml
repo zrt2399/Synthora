@@ -13,9 +13,9 @@
                 <DockPanel>
                     <HeaderPresenter />
 
-                    <Border Width="{TemplateBinding TextBoxAttach.Width}"
-                            MinWidth="{TemplateBinding TextBoxAttach.MinWidth}"
-                            MaxWidth="{TemplateBinding TextBoxAttach.MaxWidth}"
+                    <Border Width="{TemplateBinding TextBoxAssist.Width}"
+                            MinWidth="{TemplateBinding TextBoxAssist.MinWidth}"
+                            MaxWidth="{TemplateBinding TextBoxAssist.MaxWidth}"
                             Margin="{TemplateBinding Padding}"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"

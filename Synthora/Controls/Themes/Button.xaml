@@ -33,7 +33,7 @@
         </Style>
 
         <Style Selector="^:focus,^:pointerover">
-            <Style Selector="^[(ButtonAttach.ShowShadowOnInteraction)=True]">
+            <Style Selector="^[(ButtonAssist.ShowShadowOnInteraction)=True]">
                 <Setter Property="ClipToBounds" Value="False" />
                 <Style Selector="^ /template/ ShadowChrome#RootChrome">
                     <Setter Property="BoxShadow" Value="{TemplateBinding BorderBrush, Converter={x:Static SynthoraConverters.BoxShadow}, ConverterParameter={x:Static BoxShadowConverter.ButtonPointerOverParameter}}" />

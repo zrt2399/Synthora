@@ -41,7 +41,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        BoxShadow="{TemplateBinding BoxShadowAttach.BoxShadow}"
+                        BoxShadow="{TemplateBinding BoxShadowAssist.BoxShadow}"
                         CornerRadius="{TemplateBinding CornerRadius}">
                     <DockPanel>
                         <!--  Accent Bar  -->

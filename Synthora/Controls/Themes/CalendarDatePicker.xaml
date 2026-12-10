@@ -84,9 +84,9 @@
 
                     <Panel>
                         <TextBox Name="PART_TextBox"
-                                 Width="{TemplateBinding TextBoxAttach.Width}"
-                                 MinWidth="{TemplateBinding TextBoxAttach.MinWidth}"
-                                 MaxWidth="{TemplateBinding TextBoxAttach.MaxWidth}"
+                                 Width="{TemplateBinding TextBoxAssist.Width}"
+                                 MinWidth="{TemplateBinding TextBoxAssist.MinWidth}"
+                                 MaxWidth="{TemplateBinding TextBoxAssist.MaxWidth}"
                                  Padding="{TemplateBinding Padding}"
                                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"

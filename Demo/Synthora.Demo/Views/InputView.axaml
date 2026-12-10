@@ -27,27 +27,27 @@
                                          ItemsSource="{Binding AutoCompleteSuggestions}"
                                          MinimumPrefixLength="1"
                                          Text="{Binding AutoCompleteText}"
-                                         TextBoxAttach.Header="AutoCompleteBox" />
+                                         TextBoxAssist.Header="AutoCompleteBox" />
                         <TextBox InnerRightContent="Ω"
                                  PlaceholderText="Type a message"
                                  Text="{Binding Greeting}"
                                  TextAlignment="Right"
-                                 TextBoxAttach.Header="TextBox(With InnerRightContent)"
+                                 TextBoxAssist.Header="TextBox(With InnerRightContent)"
                                  TextWrapping="Wrap"
                                  UseFloatingPlaceholder="True" />
                         <UniformGrid ColumnSpacing="16"
                                      Columns="2"
                                      RowSpacing="16">
-                            <TextBox Text="TextBox" TextBoxAttach.Header="TextBox" />
+                            <TextBox Text="TextBox" TextBoxAssist.Header="TextBox" />
                             <TextBox IsReadOnly="True"
                                      Text="ReadOnly"
-                                     TextBoxAttach.Header="TextBox(ReadOnly)" />
+                                     TextBoxAssist.Header="TextBox(ReadOnly)" />
                             <TextBox MaxHeight="100"
                                      AcceptsReturn="True"
                                      Classes="clearButton"
                                      Text="{Binding Value}"
-                                     TextBoxAttach.Header="Multiline TextBox(With clearButton)" />
-                            <TextBox Classes="clearButton revealPasswordButton" TextBoxAttach.Header="PasswordBox(With clearButton)" />
+                                     TextBoxAssist.Header="Multiline TextBox(With clearButton)" />
+                            <TextBox Classes="clearButton revealPasswordButton" TextBoxAssist.Header="PasswordBox(With clearButton)" />
                         </UniformGrid>
                     </StackPanel>
                 </Border>
@@ -64,19 +64,19 @@
                                            Grid.Column="0"
                                            AllowSpin="False"
                                            ButtonSpinnerLocation="Left"
-                                           TextBoxAttach.Header="ButtonSpinner(Left)">
+                                           TextBoxAssist.Header="ButtonSpinner(Left)">
                                 ButtonSpinner(Left)
                             </ButtonSpinner>
                             <ButtonSpinner Grid.Row="0"
                                            Grid.Column="2"
-                                           TextBoxAttach.Header="ButtonSpinner(Right)">
+                                           TextBoxAssist.Header="ButtonSpinner(Right)">
                                 ButtonSpinner(Right)
                             </ButtonSpinner>
                             <NumericUpDown Grid.Row="2"
                                            Grid.Column="0"
                                            Grid.ColumnSpan="3"
                                            Increment="1"
-                                           TextBoxAttach.Header="NumericUpDown"
+                                           TextBoxAssist.Header="NumericUpDown"
                                            Value="12" />
                         </Grid>
                     </StackPanel>
@@ -92,8 +92,8 @@
                         <UniformGrid ColumnSpacing="16" Rows="1">
                             <ComboBox IsEditable="True"
                                       PlaceholderText="Search a region..."
-                                      TextBoxAttach.Header="Region"
-                                      TextBoxAttach.IsRequired="True">
+                                      TextBoxAssist.Header="Region"
+                                      TextBoxAssist.IsRequired="True">
                                 <ComboBoxItem>United States</ComboBoxItem>
                                 <ComboBoxItem>Canada</ComboBoxItem>
                                 <ComboBoxItem>United Kingdom</ComboBoxItem>
@@ -116,7 +116,7 @@
                                       ItemsSource="{Binding SystemFonts}"
                                       PlaceholderText="Choose a font..."
                                       SelectedIndex="0"
-                                      TextBoxAttach.Header="System fonts(With clearButton)">
+                                      TextBoxAssist.Header="System fonts(With clearButton)">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate DataType="FontFamily">
                                         <TextBlock FontFamily="{Binding}" Text="{Binding Name}" />
@@ -126,7 +126,7 @@
                         </UniformGrid>
                         <ComboBox ItemsSource="{EnumBindingSource ThemeMode}"
                                   SelectedItem="{Binding SelectedEnumDescriptionMode}"
-                                  TextBoxAttach.Header="ComboBox(With GetDescription and EnumBindingSourceExtension)"
+                                  TextBoxAssist.Header="ComboBox(With GetDescription and EnumBindingSourceExtension)"
                                   WrapSelection="True">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate>
@@ -178,7 +178,7 @@
                                 <MultiComboBox ItemsSource="{Binding MultiComboBoxRoles}"
                                                PlaceholderText="Choose roles..."
                                                SelectedItems="{Binding SelectedMultiComboBoxRoles}"
-                                               TextBoxAttach.Header="MVVM roles">
+                                               TextBoxAssist.Header="MVVM roles">
                                     <MultiComboBox.ItemTemplate>
                                         <DataTemplate DataType="vm:MultiComboBoxRole">
                                             <Grid ColumnDefinitions="*,Auto">
@@ -205,7 +205,7 @@
                             <StackPanel Spacing="12">
                                 <MultiComboBox Name="DirectMultiComboBox"
                                                PlaceholderText="Choose modules..."
-                                               TextBoxAttach.Header="Non-MVVM modules">
+                                               TextBoxAssist.Header="Non-MVVM modules">
                                     <MultiComboBoxItem Name="DirectCalendarItem">Calendar</MultiComboBoxItem>
                                     <MultiComboBoxItem>DataGrid</MultiComboBoxItem>
                                     <MultiComboBoxItem Name="DirectDialogHostItem">DialogHost</MultiComboBoxItem>

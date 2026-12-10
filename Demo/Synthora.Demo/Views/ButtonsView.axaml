@@ -247,7 +247,7 @@
                             <DropDownButton Classes="Question">Question</DropDownButton>
                             <DropDownButton Classes="Warning">Warning</DropDownButton>
                             <DropDownButton Classes="Error">Error</DropDownButton>
-                            <DropDownButton DropDownButtonAttach.DropDownIcon="{StaticResource CustomIcon}" DropDownButtonAttach.DropDownIconAnimationEnabled="False">
+                            <DropDownButton DropDownButtonAssist.DropDownIcon="{StaticResource CustomIcon}" DropDownButtonAssist.DropDownIconAnimationEnabled="False">
                                 Custom Icon
                             </DropDownButton>
                         </WrapPanel>
@@ -305,7 +305,7 @@
                             <SplitButton Classes="Question">Question</SplitButton>
                             <SplitButton Classes="Warning">Warning</SplitButton>
                             <SplitButton Classes="Error">Error</SplitButton>
-                            <SplitButton DropDownButtonAttach.DropDownIcon="{StaticResource CustomIcon}" DropDownButtonAttach.DropDownIconAnimationEnabled="False">
+                            <SplitButton DropDownButtonAssist.DropDownIcon="{StaticResource CustomIcon}" DropDownButtonAssist.DropDownIconAnimationEnabled="False">
                                 Custom Icon
                             </SplitButton>
                         </WrapPanel>
@@ -363,7 +363,7 @@
                             <ToggleSplitButton Classes="Question">Question</ToggleSplitButton>
                             <ToggleSplitButton Classes="Warning">Warning</ToggleSplitButton>
                             <ToggleSplitButton Classes="Error">Error</ToggleSplitButton>
-                            <ToggleSplitButton DropDownButtonAttach.DropDownIcon="{StaticResource CustomIcon}" DropDownButtonAttach.DropDownIconAnimationEnabled="False">
+                            <ToggleSplitButton DropDownButtonAssist.DropDownIcon="{StaticResource CustomIcon}" DropDownButtonAssist.DropDownIconAnimationEnabled="False">
                                 Custom Icon
                             </ToggleSplitButton>
                         </WrapPanel>

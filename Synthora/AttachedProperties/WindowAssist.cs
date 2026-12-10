@@ -5,31 +5,31 @@ using Avalonia.Layout;
 using Avalonia.Styling;
 using Synthora.Interop;
 
-namespace Synthora.Attaches
+namespace Synthora.AttachedProperties
 {
-    public class WindowAttach
+    public class WindowAssist
     {
         /// <summary>
         /// Updates the window's layout rounding based on its render scaling and responds to scaling changes.
         /// </summary>
         public static readonly AttachedProperty<bool> UseDpiLayoutRoundingProperty =
-            AvaloniaProperty.RegisterAttached<WindowAttach, Window, bool>("UseDpiLayoutRounding");
+            AvaloniaProperty.RegisterAttached<WindowAssist, Window, bool>("UseDpiLayoutRounding");
 
         /// <summary>
         /// Synchronizes the Windows 10 native title bar with the application theme when the client area is not extended.
         /// </summary>
         public static readonly AttachedProperty<bool> SyncTitleBarThemeProperty =
-            AvaloniaProperty.RegisterAttached<WindowAttach, Window, bool>("SyncTitleBarTheme");
+            AvaloniaProperty.RegisterAttached<WindowAssist, Window, bool>("SyncTitleBarTheme");
 
         /// <summary>
         /// Draws the missing top border for a normal Windows 10 window with extended client area and full decorations.
         /// </summary>
         public static readonly AttachedProperty<bool> UseTopBorderFallbackProperty =
-            AvaloniaProperty.RegisterAttached<WindowAttach, Window, bool>("UseTopBorderFallback", defaultValue: true);
+            AvaloniaProperty.RegisterAttached<WindowAssist, Window, bool>("UseTopBorderFallback", defaultValue: true);
 
         private static bool IsDarkMode => Application.Current?.ActualThemeVariant == ThemeVariant.Dark;
 
-        static WindowAttach()
+        static WindowAssist()
         {
             UseDpiLayoutRoundingProperty.Changed.AddClassHandler<Window, bool>((s, e) => OnUseDpiLayoutRoundingChanged(e));
             SyncTitleBarThemeProperty.Changed.AddClassHandler<Window, bool>((s, e) => OnSyncTitleBarThemeChanged(e));

@@ -25,25 +25,25 @@
                 <ComboBox Name="TabStripPlacement"
                           ItemsSource="{EnumBindingSource Dock}"
                           SelectedItem="{x:Static Dock.Top}"
-                          TextBoxAttach.Header="TabStripPlacement:"
-                          TextBoxAttach.HeaderPlacement="Left" />
+                          TextBoxAssist.Header="TabStripPlacement:"
+                          TextBoxAssist.HeaderPlacement="Left" />
                 <ComboBox Name="HorizontalHeaderAlignment"
                           ItemsSource="{EnumBindingSource HorizontalAlignment}"
                           SelectedItem="{x:Static HorizontalAlignment.Left}"
-                          TextBoxAttach.Header="HorizontalHeaderAlignment:"
-                          TextBoxAttach.HeaderPlacement="Left" />
+                          TextBoxAssist.Header="HorizontalHeaderAlignment:"
+                          TextBoxAssist.HeaderPlacement="Left" />
                 <ComboBox Name="VerticalHeaderAlignment"
                           ItemsSource="{EnumBindingSource VerticalAlignment}"
                           SelectedItem="{x:Static VerticalAlignment.Top}"
-                          TextBoxAttach.Header="VerticalHeaderAlignment:"
-                          TextBoxAttach.HeaderPlacement="Left" />
+                          TextBoxAssist.Header="VerticalHeaderAlignment:"
+                          TextBoxAssist.HeaderPlacement="Left" />
             </WrapPanel>
             <UniformGrid Columns="1" RowSpacing="16">
                 <TabControl Classes.Secondary="{Binding #Secondary.IsChecked}"
-                            TabControlAttach.HorizontalHeaderAlignment="{Binding #HorizontalHeaderAlignment.SelectedItem}"
-                            TabControlAttach.ShowHeaderSeparator="{Binding #ShowHeaderSeparator.IsChecked}"
-                            TabControlAttach.ShowHeaderShadow="{Binding #ShowHeaderShadow.IsChecked}"
-                            TabControlAttach.VerticalHeaderAlignment="{Binding #VerticalHeaderAlignment.SelectedItem}"
+                            TabControlAssist.HorizontalHeaderAlignment="{Binding #HorizontalHeaderAlignment.SelectedItem}"
+                            TabControlAssist.ShowHeaderSeparator="{Binding #ShowHeaderSeparator.IsChecked}"
+                            TabControlAssist.ShowHeaderShadow="{Binding #ShowHeaderShadow.IsChecked}"
+                            TabControlAssist.VerticalHeaderAlignment="{Binding #VerticalHeaderAlignment.SelectedItem}"
                             TabStripPlacement="{Binding #TabStripPlacement.SelectedItem}">
                     <TabItem Header="Tab 1">
                         <SelectableTextBlock>DefaultTheme</SelectableTextBlock>
@@ -59,10 +59,10 @@
                     </TabItem>
                 </TabControl>
                 <TabControl Classes.Primary="{Binding #Primary.IsChecked}"
-                            TabControlAttach.HorizontalHeaderAlignment="{Binding #HorizontalHeaderAlignment.SelectedItem}"
-                            TabControlAttach.ShowHeaderSeparator="{Binding #ShowHeaderSeparator.IsChecked}"
-                            TabControlAttach.ShowHeaderShadow="{Binding #ShowHeaderShadow.IsChecked}"
-                            TabControlAttach.VerticalHeaderAlignment="{Binding #VerticalHeaderAlignment.SelectedItem}"
+                            TabControlAssist.HorizontalHeaderAlignment="{Binding #HorizontalHeaderAlignment.SelectedItem}"
+                            TabControlAssist.ShowHeaderSeparator="{Binding #ShowHeaderSeparator.IsChecked}"
+                            TabControlAssist.ShowHeaderShadow="{Binding #ShowHeaderShadow.IsChecked}"
+                            TabControlAssist.VerticalHeaderAlignment="{Binding #VerticalHeaderAlignment.SelectedItem}"
                             TabStripPlacement="{Binding #TabStripPlacement.SelectedItem}"
                             Theme="{StaticResource SegmentedTabControlTheme}">
                     <TabItem Header="Tab 1">
@@ -80,8 +80,8 @@
                 </TabControl>
                 <TabControl Classes="Uniform"
                             Classes.Primary="{Binding #Primary.IsChecked}"
-                            TabControlAttach.ShowHeaderSeparator="{Binding #ShowHeaderSeparator.IsChecked}"
-                            TabControlAttach.ShowHeaderShadow="{Binding #ShowHeaderShadow.IsChecked}"
+                            TabControlAssist.ShowHeaderSeparator="{Binding #ShowHeaderSeparator.IsChecked}"
+                            TabControlAssist.ShowHeaderShadow="{Binding #ShowHeaderShadow.IsChecked}"
                             TabStripPlacement="{Binding #TabStripPlacement.SelectedItem}"
                             Theme="{StaticResource SegmentedTabControlTheme}">
                     <TabItem Header="Tab 1">
@@ -98,10 +98,10 @@
                     </TabItem>
                 </TabControl>
                 <TabControl Classes.Primary="{Binding #Primary.IsChecked}"
-                            TabControlAttach.HorizontalHeaderAlignment="{Binding #HorizontalHeaderAlignment.SelectedItem}"
-                            TabControlAttach.ShowHeaderSeparator="{Binding #ShowHeaderSeparator.IsChecked}"
-                            TabControlAttach.ShowHeaderShadow="{Binding #ShowHeaderShadow.IsChecked}"
-                            TabControlAttach.VerticalHeaderAlignment="{Binding #VerticalHeaderAlignment.SelectedItem}"
+                            TabControlAssist.HorizontalHeaderAlignment="{Binding #HorizontalHeaderAlignment.SelectedItem}"
+                            TabControlAssist.ShowHeaderSeparator="{Binding #ShowHeaderSeparator.IsChecked}"
+                            TabControlAssist.ShowHeaderShadow="{Binding #ShowHeaderShadow.IsChecked}"
+                            TabControlAssist.VerticalHeaderAlignment="{Binding #VerticalHeaderAlignment.SelectedItem}"
                             TabStripPlacement="{Binding #TabStripPlacement.SelectedItem}"
                             Theme="{StaticResource CardTabControlTheme}">
                     <TabItem Header="Tab 1">

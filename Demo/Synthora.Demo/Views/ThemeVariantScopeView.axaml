@@ -26,8 +26,8 @@
 
                             <UniformGrid ColumnSpacing="16" Rows="1">
                                 <StackPanel Spacing="12">
-                                    <TextBox Text="Synthora release review" TextBoxAttach.Header="Workspace" />
-                                    <ComboBox SelectedIndex="0" TextBoxAttach.Header="Track">
+                                    <TextBox Text="Synthora release review" TextBoxAssist.Header="Workspace" />
+                                    <ComboBox SelectedIndex="0" TextBoxAssist.Header="Track">
                                         <ComboBoxItem>Stable</ComboBoxItem>
                                         <ComboBoxItem>Preview</ComboBoxItem>
                                         <ComboBoxItem>Internal</ComboBoxItem>
@@ -65,8 +65,8 @@
 
                             <UniformGrid ColumnSpacing="16" Rows="1">
                                 <StackPanel Spacing="12">
-                                    <TextBox Text="Production incident review" TextBoxAttach.Header="Workspace" />
-                                    <ComboBox SelectedIndex="1" TextBoxAttach.Header="Priority">
+                                    <TextBox Text="Production incident review" TextBoxAssist.Header="Workspace" />
+                                    <ComboBox SelectedIndex="1" TextBoxAssist.Header="Priority">
                                         <ComboBoxItem>Low</ComboBoxItem>
                                         <ComboBoxItem>Medium</ComboBoxItem>
                                         <ComboBoxItem>High</ComboBoxItem>

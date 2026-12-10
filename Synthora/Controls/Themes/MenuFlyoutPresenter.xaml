@@ -52,7 +52,7 @@
                     <ScrollViewer Padding="{TemplateBinding Padding}"
                                   HorizontalScrollBarVisibility="Auto"
                                   IsScrollChainingEnabled="False"
-                                  ScrollViewerAttach.Orientation="Horizontal"
+                                  ScrollViewerAssist.Orientation="Horizontal"
                                   VerticalScrollBarVisibility="Disabled">
                         <ItemsPresenter Name="PART_ItemsPresenter"
                                         Grid.IsSharedSizeScope="True"

@@ -67,7 +67,7 @@
                                               AutomationProperties.Name="Toggle navigation pane"
                                               BorderBrush="{x:Null}"
                                               BorderThickness="0"
-                                              ButtonAttach.ShowShadowOnInteraction="False"
+                                              ButtonAssist.ShowShadowOnInteraction="False"
                                               Classes="Icon"
                                               CornerRadius="0"
                                               IsChecked="{TemplateBinding IsPaneOpen,
@@ -106,7 +106,7 @@
         </Style>
         <Style Selector="^.Shadow">
             <Setter Property="ClipToBounds" Value="False" />
-            <Setter Property="BoxShadowAttach.BoxShadow" Value="{DynamicResource DefaultBoxShadow}" />
+            <Setter Property="BoxShadowAssist.BoxShadow" Value="{DynamicResource DefaultBoxShadow}" />
         </Style>
     </ControlTheme>
 

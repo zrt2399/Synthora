@@ -58,7 +58,7 @@
                 <ShadowChrome Background="{TemplateBinding Background}"
                               BorderBrush="{TemplateBinding BorderBrush}"
                               BorderThickness="{TemplateBinding BorderThickness}"
-                              BoxShadow="{TemplateBinding BoxShadowAttach.BoxShadow}"
+                              BoxShadow="{TemplateBinding BoxShadowAssist.BoxShadow}"
                               CornerRadius="{TemplateBinding CornerRadius}">
                     <Panel Margin="{TemplateBinding Margin}">
                         <Grid RowDefinitions="Auto,*,Auto">
@@ -88,7 +88,7 @@
                                 <Button Name="PART_BackButton"
                                         Grid.Column="0"
                                         Width="{Binding $self.Bounds.Height}"
-                                        ButtonAttach.ShowShadowOnInteraction="False"
+                                        ButtonAssist.ShowShadowOnInteraction="False"
                                         Classes="Icon"
                                         CornerRadius="0"
                                         IsVisible="{TemplateBinding IsBackButtonEffectivelyVisible}"
@@ -162,7 +162,7 @@
         </Style>
         <Style Selector="^.Shadow">
             <Setter Property="ClipToBounds" Value="False" />
-            <Setter Property="BoxShadowAttach.BoxShadow" Value="{DynamicResource DefaultBoxShadow}" />
+            <Setter Property="BoxShadowAssist.BoxShadow" Value="{DynamicResource DefaultBoxShadow}" />
         </Style>
     </ControlTheme>
 

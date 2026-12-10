@@ -2,30 +2,30 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 
-namespace Synthora.Attaches
+namespace Synthora.AttachedProperties
 {
-    public class TabControlAttach
+    public class TabControlAssist
     {
         public static readonly AttachedProperty<HorizontalAlignment> HorizontalHeaderAlignmentProperty =
-            AvaloniaProperty.RegisterAttached<TabControlAttach, Control, HorizontalAlignment>("HorizontalHeaderAlignment", defaultValue: HorizontalAlignment.Left);
+            AvaloniaProperty.RegisterAttached<TabControlAssist, Control, HorizontalAlignment>("HorizontalHeaderAlignment", defaultValue: HorizontalAlignment.Left);
 
         public static readonly AttachedProperty<VerticalAlignment> VerticalHeaderAlignmentProperty =
-            AvaloniaProperty.RegisterAttached<TabControlAttach, Control, VerticalAlignment>("VerticalHeaderAlignment", defaultValue: VerticalAlignment.Top);
+            AvaloniaProperty.RegisterAttached<TabControlAssist, Control, VerticalAlignment>("VerticalHeaderAlignment", defaultValue: VerticalAlignment.Top);
 
         public static readonly AttachedProperty<bool> ShowHeaderSeparatorProperty =
-            AvaloniaProperty.RegisterAttached<TabControlAttach, Control, bool>("ShowHeaderSeparator", defaultValue: true);
+            AvaloniaProperty.RegisterAttached<TabControlAssist, Control, bool>("ShowHeaderSeparator", defaultValue: true);
 
         public static readonly AttachedProperty<bool> ShowHeaderShadowProperty =
-            AvaloniaProperty.RegisterAttached<TabControlAttach, Control, bool>("ShowHeaderShadow");
+            AvaloniaProperty.RegisterAttached<TabControlAssist, Control, bool>("ShowHeaderShadow");
 
         public static readonly AttachedProperty<CornerRadius> HeaderCornerRadiusProperty =
-            AvaloniaProperty.RegisterAttached<TabControlAttach, Control, CornerRadius>("HeaderCornerRadius");
+            AvaloniaProperty.RegisterAttached<TabControlAssist, Control, CornerRadius>("HeaderCornerRadius");
 
         public static readonly AttachedProperty<Thickness> HeaderBorderThicknessProperty =
-            AvaloniaProperty.RegisterAttached<TabControlAttach, Control, Thickness>("HeaderBorderThickness");
+            AvaloniaProperty.RegisterAttached<TabControlAssist, Control, Thickness>("HeaderBorderThickness");
 
         public static readonly AttachedProperty<Thickness> HeaderPaddingProperty =
-            AvaloniaProperty.RegisterAttached<TabControlAttach, Control, Thickness>("HeaderPadding");
+            AvaloniaProperty.RegisterAttached<TabControlAssist, Control, Thickness>("HeaderPadding");
 
         public static HorizontalAlignment GetHorizontalHeaderAlignment(Control obj) => obj.GetValue(HorizontalHeaderAlignmentProperty);
         public static void SetHorizontalHeaderAlignment(Control obj, HorizontalAlignment value) => obj.SetValue(HorizontalHeaderAlignmentProperty, value);

@@ -158,7 +158,7 @@
         </Style>
 
         <Style Selector="^:circular">
-            <Setter Property="CornerRadiusAttach.IsCircular" Value="True" />
+            <Setter Property="CornerRadiusAssist.IsCircular" Value="True" />
         </Style>
     </ControlTheme>
 
