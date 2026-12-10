@@ -168,6 +168,11 @@ namespace Synthora.Utils
         }
 
         /// <summary>
+        /// Determines whether the specified numeric value is zero (generic, allocation-free path).
+        /// </summary>
+        public static bool IsZero<T>(T value) where T : INumberBase<T> => T.IsZero(value);
+
+        /// <summary>
         /// Determines whether the specified value is a numeric zero.
         /// </summary>
         /// <remarks>
