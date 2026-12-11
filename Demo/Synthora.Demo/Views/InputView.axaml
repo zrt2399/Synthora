@@ -144,10 +144,10 @@
                             <Style Selector="MultiComboBox">
                                 <Setter Property="PopupTopContent">
                                     <Template>
-                                        <Border Padding="4"
+                                        <Border Padding="{DynamicResource IconButtonPadding}"
                                                 BorderBrush="{DynamicResource ThemeBorderLowBrush}"
                                                 BorderThickness="0,0,0,1">
-                                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource IconButtonPaddingDouble}">
                                                 <Button Classes="Secondary"
                                                         Command="{Binding $parent[MultiComboBox].SelectAll}"
                                                         Content="Select All"
