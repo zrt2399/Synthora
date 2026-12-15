@@ -1,9 +1,10 @@
+using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
+using Avalonia.Media.Immutable;
 using Synthora.AttachedProperties;
 using Synthora.Interop;
-using System;
 
 namespace Synthora.Controls
 {
@@ -12,8 +13,10 @@ namespace Synthora.Controls
         public static readonly StyledProperty<Window?> WindowProperty =
             AvaloniaProperty.Register<TopBorderFallback, Window?>(nameof(Window));
 
-        private static readonly IBrush ActiveBrush = new SolidColorBrush(Color.FromUInt32(0xA8262626));
-        private static readonly IBrush InactiveBrush = new SolidColorBrush(Color.FromUInt32(0x64262626));
+        // Approximate the Windows 10 frame over the title bar. DWM uses the same inactive border in both themes.
+        private static readonly IBrush LightActiveBrush = new ImmutableSolidColorBrush(0xA8262626);
+        private static readonly IBrush DarkActiveBrush = new ImmutableSolidColorBrush(0xA83A3A3A);
+        private static readonly IBrush InactiveBrush = new ImmutableSolidColorBrush(0x80555555);
         private bool _attached;
 
         public Window? Window
@@ -27,7 +30,8 @@ namespace Synthora.Controls
             base.Render(context);
             if (Window is { } window && IsVisible)
             {
-                context.FillRectangle(window.IsActive ? ActiveBrush : InactiveBrush, new Rect(Bounds.Size));
+                var activeBrush = WindowAssist.UseDarkFrame(window) ? DarkActiveBrush : LightActiveBrush;
+                context.FillRectangle(window.IsActive ? activeBrush : InactiveBrush, new Rect(Bounds.Size));
             }
         }
 
@@ -80,8 +84,13 @@ namespace Synthora.Controls
 
         private void Window_PropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
         {
-            if (e.Property == WindowAssist.UseTopBorderFallbackProperty ||
-                e.Property == WindowBase.IsActiveProperty ||
+            if (e.Property == WindowBase.IsActiveProperty ||
+                e.Property == TopLevel.ActualThemeVariantProperty ||
+                e.Property == WindowAssist.SyncTitleBarThemeProperty)
+            {
+                InvalidateVisual();
+            }
+            else if (e.Property == WindowAssist.UseTopBorderFallbackProperty ||
                 e.Property == Window.WindowStateProperty ||
                 e.Property == Window.WindowDecorationsProperty ||
                 e.Property == Window.ExtendClientAreaToDecorationsHintProperty ||

@@ -16,7 +16,7 @@ namespace Synthora.AttachedProperties
             AvaloniaProperty.RegisterAttached<WindowAssist, Window, bool>("UseDpiLayoutRounding");
 
         /// <summary>
-        /// Synchronizes the Windows 10 native title bar with the application theme when the client area is not extended.
+        /// Synchronizes the Windows 10 native title bar and frame with the window theme.
         /// </summary>
         public static readonly AttachedProperty<bool> SyncTitleBarThemeProperty =
             AvaloniaProperty.RegisterAttached<WindowAssist, Window, bool>("SyncTitleBarTheme");
@@ -26,8 +26,6 @@ namespace Synthora.AttachedProperties
         /// </summary>
         public static readonly AttachedProperty<bool> UseTopBorderFallbackProperty =
             AvaloniaProperty.RegisterAttached<WindowAssist, Window, bool>("UseTopBorderFallback", defaultValue: true);
-
-        private static bool IsDarkMode => Application.Current?.ActualThemeVariant == ThemeVariant.Dark;
 
         static WindowAssist()
         {
@@ -43,6 +41,8 @@ namespace Synthora.AttachedProperties
 
         public static bool GetUseTopBorderFallback(Window obj) => obj.GetValue(UseTopBorderFallbackProperty);
         public static void SetUseTopBorderFallback(Window obj, bool value) => obj.SetValue(UseTopBorderFallbackProperty, value);
+
+        internal static bool UseDarkFrame(Window window) => GetSyncTitleBarTheme(window) && window.ActualThemeVariant == ThemeVariant.Dark;
 
         private static void OnUseDpiLayoutRoundingChanged(AvaloniaPropertyChangedEventArgs<bool> e)
         {
@@ -81,32 +81,27 @@ namespace Synthora.AttachedProperties
                 return;
             }
 
+            window.ActualThemeVariantChanged -= Window_ActualThemeVariantChanged;
             if (e.NewValue.Value)
             {
-                window.ActualThemeVariantChanged -= Window_ActualThemeVariantChanged;
                 window.ActualThemeVariantChanged += Window_ActualThemeVariantChanged;
-                SyncTitleBarTheme(window, IsDarkMode);
             }
-            else
-            {
-                window.ActualThemeVariantChanged -= Window_ActualThemeVariantChanged;
-                SyncTitleBarTheme(window, false);
-            }
+            SyncTitleBarTheme(window);
         }
 
         private static void Window_ActualThemeVariantChanged(object? sender, EventArgs e)
         {
             if (sender is Window window)
             {
-                SyncTitleBarTheme(window, IsDarkMode);
+                SyncTitleBarTheme(window);
             }
         }
 
-        private static void SyncTitleBarTheme(Window window, bool isDarkMode)
+        private static void SyncTitleBarTheme(Window window)
         {
-            if (!window.IsExtendedIntoWindowDecorations && window.TryGetPlatformHandle() is { Handle: var handle })
+            if (window.TryGetPlatformHandle() is { Handle: var handle })
             {
-                Win32Interop.SetWindowTitleBarDarkMode(handle, isDarkMode);
+                Win32Interop.SetWindowTitleBarDarkMode(handle, UseDarkFrame(window));
             }
         }
     }
