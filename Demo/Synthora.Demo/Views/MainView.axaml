@@ -262,6 +262,7 @@
                                 </StackPanel>
                                 <TextBox VerticalContentAlignment="Center"
                                          Background="{DynamicResource ThemeBackgroundBrush}"
+                                         Classes="ClearButton"
                                          PlaceholderText="Search"
                                          Text="{Binding SearchText}">
                                     <TextBox.InnerLeftContent>

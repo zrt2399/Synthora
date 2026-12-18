@@ -173,7 +173,7 @@
 
             <Color x:Key="ThemeForegroundLowColor">#FF909090</Color>
             <Color x:Key="ThemeForegroundMidColor">#FFB0B0B0</Color>
-            <Color x:Key="ThemeForegroundColor">#FFDFDFDF</Color>
+            <Color x:Key="ThemeForegroundColor">#FFE2E2E2</Color>
             <Color x:Key="ThemeBackgroundColor">#FF202224</Color>
 
             <Color x:Key="SecondaryColor">#FFFAFAFA</Color>
