@@ -20,7 +20,7 @@ namespace Synthora.AttachedProperties
         {
             AutoScrollToEndProperty.Changed.AddClassHandler<DataGrid, bool>((s, e) => OnAutoScrollToEndChanged(e));
             SelectedItemsSyncEnabledProperty.Changed.AddClassHandler<DataGrid, bool>((s, e) => OnSelectedItemsSyncEnabledChanged(e));
-            ScrollIntoItemProperty.Changed.AddClassHandler<DataGrid, object?>((s, e) => OnScrollIntoItemChanged(e));
+            ScrollToItemProperty.Changed.AddClassHandler<DataGrid, object?>((s, e) => OnScrollToItemChanged(e));
             IsAllExpandedProperty.Changed.AddClassHandler<DataGrid, bool?>((s, e) => OnIsAllExpandedChanged(e));
         }
 
@@ -30,8 +30,8 @@ namespace Synthora.AttachedProperties
         public static readonly AttachedProperty<bool> SelectedItemsSyncEnabledProperty =
             AvaloniaProperty.RegisterAttached<DataGridAssist, DataGrid, bool>("SelectedItemsSyncEnabled");
 
-        public static readonly AttachedProperty<object?> ScrollIntoItemProperty =
-            AvaloniaProperty.RegisterAttached<DataGridAssist, DataGrid, object?>("ScrollIntoItem");
+        public static readonly AttachedProperty<object?> ScrollToItemProperty =
+            AvaloniaProperty.RegisterAttached<DataGridAssist, DataGrid, object?>("ScrollToItem");
 
         public static readonly AttachedProperty<bool> AutoScrollToEndProperty =
             AvaloniaProperty.RegisterAttached<DataGridAssist, DataGrid, bool>("AutoScrollToEnd");
@@ -48,8 +48,8 @@ namespace Synthora.AttachedProperties
         public static bool GetSelectedItemsSyncEnabled(DataGrid obj) => obj.GetValue(SelectedItemsSyncEnabledProperty);
         public static void SetSelectedItemsSyncEnabled(DataGrid obj, bool value) => obj.SetValue(SelectedItemsSyncEnabledProperty, value);
 
-        public static object? GetScrollIntoItem(DataGrid obj) => obj.GetValue(ScrollIntoItemProperty);
-        public static void SetScrollIntoItem(DataGrid obj, object? value) => obj.SetValue(ScrollIntoItemProperty, value);
+        public static object? GetScrollToItem(DataGrid obj) => obj.GetValue(ScrollToItemProperty);
+        public static void SetScrollToItem(DataGrid obj, object? value) => obj.SetValue(ScrollToItemProperty, value);
 
         public static bool GetAutoScrollToEnd(DataGrid obj) => obj.GetValue(AutoScrollToEndProperty);
         public static void SetAutoScrollToEnd(DataGrid obj, bool value) => obj.SetValue(AutoScrollToEndProperty, value);
@@ -60,7 +60,7 @@ namespace Synthora.AttachedProperties
         public static bool? GetIsAllExpanded(DataGrid obj) => obj.GetValue(IsAllExpandedProperty);
         public static void SetIsAllExpanded(DataGrid obj, bool? value) => obj.SetValue(IsAllExpandedProperty, value);
 
-        private static void OnScrollIntoItemChanged(AvaloniaPropertyChangedEventArgs<object?> e)
+        private static void OnScrollToItemChanged(AvaloniaPropertyChangedEventArgs<object?> e)
         {
             if (e.Sender is DataGrid dataGrid && e.NewValue.Value is { } value)
             {
