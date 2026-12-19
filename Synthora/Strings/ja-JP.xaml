@@ -13,6 +13,11 @@
     <x:String x:Key="StringTimePickerHourText">時</x:String>
     <x:String x:Key="StringTimePickerMinuteText">分</x:String>
     <x:String x:Key="StringTimePickerSecondText">秒</x:String>
+    <!--  MultiComboBox  -->
+    <x:String x:Key="StringMultiComboBoxSelectAllText">すべて選択</x:String>
+    <x:String x:Key="StringMultiComboBoxUnselectAllText">すべての選択を解除</x:String>
+    <x:String x:Key="StringMultiComboBoxInvertSelectionText">選択を反転</x:String>
+    <x:String x:Key="StringMultiComboBoxAllSelectedText">すべて選択済み</x:String>
     <!--  TextBox/SelectableTextBox flyout  -->
     <x:String x:Key="StringTextFlyoutUndoText">元に戻す</x:String>
     <x:String x:Key="StringTextFlyoutRedoText">やり直し</x:String>

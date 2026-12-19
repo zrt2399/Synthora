@@ -63,19 +63,12 @@ namespace Synthora.Demo.ViewModels
 
         public void AddMultiComboBoxRole()
         {
-            var role = new MultiComboBoxRole($"Custom role {_customRoleIndex++}", "Custom");
-            MultiComboBoxRoles.Add(role);
-            //SelectedMultiComboBoxRoles.Add(role);
+            MultiComboBoxRoles.Add(new MultiComboBoxRole($"Custom role {_customRoleIndex++}"));
         }
 
         public void RemoveSelectedMultiComboBoxRoles()
         {
-            var selectedRoles = SelectedMultiComboBoxRoles.ToList();
-            foreach (var role in selectedRoles)
-            {
-                //MultiComboBoxRoles.Remove(role);
-                SelectedMultiComboBoxRoles.Remove(role);
-            }
+            SelectedMultiComboBoxRoles.Clear();
         }
 
         public void SelectDefaultMultiComboBoxRoles()
@@ -89,7 +82,7 @@ namespace Synthora.Demo.ViewModels
 
         public void RemoveMultiComboBoxRolesLastItem()
         {
-            if (SelectedMultiComboBoxRoles.Count > 0)
+            if (MultiComboBoxRoles.Count > 0)
             {
                 MultiComboBoxRoles.RemoveAt(MultiComboBoxRoles.Count - 1);
             }
@@ -99,40 +92,27 @@ namespace Synthora.Demo.ViewModels
         {
             MultiComboBoxRoles =
             [
-                new("Designer", "Product"),
-                new("Analyst", "Product"),
-                new("ScrumMaster", "Product"),
-                new("Developer", "Engineering"),
-                new("Reviewer", "Engineering"),
-                new("Architect", "Engineering"),
-                new("DevOps", "Engineering"),
-                new("Intern", "Engineering"),
-                new("Tester", "Quality"),
-                new("Lead", "Quality"),
-                new("Publisher", "Release"),
-                new("Support", "Operations"),
-                new("Manager", "Operations")
+                new("Designer"),
+                new("Analyst"),
+                new("ScrumMaster"),
+                new("Developer"),
+                new("Reviewer"),
+                new("Architect"),
+                new("DevOps"),
+                new("Intern"),
+                new("Tester"),
+                new("Lead"),
+                new("Publisher"),
+                new("Support"),
+                new("Manager")
             ];
 
             SelectedMultiComboBoxRoles = [MultiComboBoxRoles[0], MultiComboBoxRoles[2]];
         }
     }
 
-    public class MultiComboBoxRole
+    public class MultiComboBoxRole(string name)
     {
-        public MultiComboBoxRole(string name, string group)
-        {
-            Name = name;
-            Group = group;
-        }
-
-        public string Name { get; }
-
-        public string Group { get; }
-
-        public override string ToString()
-        {
-            return Name;
-        }
+        public string Name { get; } = name;
     }
 }

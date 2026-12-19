@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
 using System.Text;
@@ -6,10 +8,13 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Selection;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Utilities;
+using Avalonia.VisualTree;
+using Synthora.Utils;
 
 namespace Synthora.Controls
 {
@@ -21,11 +26,11 @@ namespace Synthora.Controls
     {
         private const string pcDropDownOpen = ":dropdownopen";
         private const string pcPressed = ":pressed";
-        private const string defaultItemDisplayStringFormat = "{0}";
 
         private Popup? _popup;
         private TextBox? _textBox;
-        private bool _updatingSelectedItems;
+        private Dictionary<object, BindingEvaluator>? _evaluators;
+        private INotifyCollectionChanged? _selectedItems;
         private string? _selectedText;
 
         /// <summary>
@@ -44,13 +49,13 @@ namespace Synthora.Controls
         /// Defines the <see cref="PlaceholderText"/> property.
         /// </summary>
         public static readonly StyledProperty<string?> PlaceholderTextProperty =
-           TextBox.PlaceholderTextProperty.AddOwner<ComboBox>();
+            TextBox.PlaceholderTextProperty.AddOwner<MultiComboBox>();
 
         /// <summary>
         /// Defines the <see cref="PlaceholderForeground"/> property.
         /// </summary>
         public static readonly StyledProperty<IBrush?> PlaceholderForegroundProperty =
-            TextBox.PlaceholderForegroundProperty.AddOwner<ComboBox>();
+            TextBox.PlaceholderForegroundProperty.AddOwner<MultiComboBox>();
 
         /// <summary>
         /// Defines the <see cref="HorizontalContentAlignment"/> property.
@@ -74,7 +79,7 @@ namespace Synthora.Controls
         /// Defines the <see cref="AllowTextSelection"/> property.
         /// </summary>
         public static readonly StyledProperty<bool> AllowTextSelectionProperty =
-           AvaloniaProperty.Register<MultiComboBox, bool>(nameof(AllowTextSelection));
+            AvaloniaProperty.Register<MultiComboBox, bool>(nameof(AllowTextSelection));
 
         /// <summary>
         /// Defines the <see cref="SelectedText"/> property.
@@ -87,12 +92,6 @@ namespace Synthora.Controls
         /// </summary>
         public static readonly StyledProperty<string?> SelectionSeparatorProperty =
             AvaloniaProperty.Register<MultiComboBox, string?>(nameof(SelectionSeparator), ", ");
-
-        /// <summary>
-        /// Defines the <see cref="ItemDisplayStringFormat"/> property.
-        /// </summary>
-        public static readonly StyledProperty<string> ItemDisplayStringFormatProperty =
-            AvaloniaProperty.Register<MultiComboBox, string>(nameof(ItemDisplayStringFormat), defaultItemDisplayStringFormat);
 
         /// <summary>
         /// Defines the <see cref="ShowClearButton"/> property.
@@ -116,7 +115,7 @@ namespace Synthora.Controls
         /// Defines the <see cref="AllSelectedText"/> property.
         /// </summary>
         public static readonly StyledProperty<string?> AllSelectedTextProperty =
-            AvaloniaProperty.Register<MultiComboBox, string?>(nameof(AllSelectedText), "All selected");
+            AvaloniaProperty.Register<MultiComboBox, string?>(nameof(AllSelectedText));
 
         /// <summary>
         /// Gets or sets whether the drop-down is open.
@@ -209,15 +208,6 @@ namespace Synthora.Controls
         }
 
         /// <summary>
-        /// Gets or sets the format string used for each selected item in <see cref="SelectedText"/>.
-        /// </summary>
-        public string ItemDisplayStringFormat
-        {
-            get => GetValue(ItemDisplayStringFormatProperty);
-            set => SetValue(ItemDisplayStringFormatProperty, value);
-        }
-
-        /// <summary>
         /// Gets or sets whether the clear-selection button is shown.
         /// </summary>
         public bool ShowClearButton
@@ -274,11 +264,6 @@ namespace Synthora.Controls
         public MultiComboBox()
         {
             SelectionChanged += OnSelectionChanged;
-            if (Items is INotifyCollectionChanged notifyCollectionChanged)
-            {
-                WeakEvents.CollectionChanged.Subscribe(notifyCollectionChanged, this);
-            }
-
             UpdateDropDownPseudoClass();
         }
 
@@ -300,6 +285,18 @@ namespace Synthora.Controls
                 _popup.Opened += OnPopupOpened;
                 _popup.Closed += OnPopupClosed;
             }
+        }
+
+        protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            base.OnAttachedToVisualTree(e);
+            UpdateSelectedText();
+        }
+
+        protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            base.OnDetachedFromVisualTree(e);
+            ClearEvaluators();
         }
 
         protected override void OnPointerPressed(PointerPressedEventArgs e)
@@ -394,19 +391,25 @@ namespace Synthora.Controls
             {
                 UpdateDropDownPseudoClass();
             }
-            else if (change.Property == SelectedItemsProperty)
+            else if (change.Property == DisplayMemberBindingProperty)
             {
-                UpdateSelectedText();
-                SubscribeCollection(change.OldValue, change.NewValue);
+                RefreshSelectedText();
             }
-            else if (change.Property == SelectionSeparatorProperty || change.Property == AllSelectedTextProperty)
-            {
-                UpdateSelectedText();
-            }
-            else if (change.Property == ItemsSourceProperty)
+            else if (change.Property == SelectedItemsProperty || change.Property == SelectionSeparatorProperty ||
+                     change.Property == AllSelectedTextProperty || change.Property == ItemCountProperty ||
+                     change.Property == ItemsSourceProperty)
             {
                 UpdateSelectedText();
             }
+        }
+
+        /// <summary>
+        /// Re-evaluates <see cref="SelectedText"/> after changes to selected items that did not raise notifications.
+        /// </summary>
+        public void RefreshSelectedText()
+        {
+            ClearEvaluators();
+            UpdateSelectedText();
         }
 
         /// <summary>
@@ -414,40 +417,31 @@ namespace Synthora.Controls
         /// </summary>
         public void InvertSelection()
         {
-            var selectedItems = SelectedItems;
-            if (selectedItems == null || selectedItems.Count == 0)
+            var selection = Selection;
+            if (selection.Count == 0)
             {
                 SelectAll();
                 return;
             }
-            if (selectedItems.Count == Items.Count)
+
+            if (selection.Count == ItemCount)
             {
                 UnselectAll();
                 return;
             }
 
-            _updatingSelectedItems = true;
-            try
+            var selectedIndexes = selection.SelectedIndexes.ToHashSet();
+            using (selection.BatchUpdate())
             {
-                var itemCount = Items.Count;
-                var selectedIndexes = Selection.SelectedIndexes.ToHashSet();
-
-                Selection.Clear();
-
-                for (var i = 0; i < itemCount; i++)
+                selection.Clear();
+                for (var i = 0; i < ItemCount; i++)
                 {
                     if (!selectedIndexes.Contains(i))
                     {
-                        Selection.Select(i);
+                        selection.Select(i);
                     }
                 }
             }
-            finally
-            {
-                _updatingSelectedItems = false;
-            }
-
-            UpdateSelectedText();
         }
 
         internal void ItemFocused(MultiComboBoxItem dropDownItem)
@@ -499,23 +493,31 @@ namespace Synthora.Controls
             }
         }
 
-        private bool CanFocus(Control control) => control.Focusable && control.IsEffectivelyEnabled && control.IsVisible;
+        private static bool CanFocus(Control control) => control.Focusable && control.IsEffectivelyEnabled && control.IsVisible;
 
-        private void SubscribeCollection(object? oldValue, object? newValue)
+        private void ObserveSelectedItems(INotifyCollectionChanged? items)
         {
-            if (oldValue is INotifyCollectionChanged oldNotifyCollectionChanged)
+            if (ReferenceEquals(_selectedItems, items))
             {
-                WeakEvents.CollectionChanged.Unsubscribe(oldNotifyCollectionChanged, this);
+                return;
             }
-            if (newValue is INotifyCollectionChanged newNotifyCollectionChanged)
+
+            if (_selectedItems != null)
             {
-                WeakEvents.CollectionChanged.Subscribe(newNotifyCollectionChanged, this);
+                WeakEvents.CollectionChanged.Unsubscribe(_selectedItems, this);
+            }
+
+            _selectedItems = items;
+            if (items != null)
+            {
+                WeakEvents.CollectionChanged.Subscribe(items, this);
             }
         }
 
         void IWeakEventSubscriber<NotifyCollectionChangedEventArgs>.OnEvent(object? sender, WeakEvent ev, NotifyCollectionChangedEventArgs e)
         {
-            if (!ReferenceEquals(sender, SelectedItems))
+            // Reordering or replacing equal items can leave the selected indexes unchanged.
+            if (e.Action is NotifyCollectionChangedAction.Move or NotifyCollectionChangedAction.Replace or NotifyCollectionChangedAction.Reset)
             {
                 UpdateSelectedText();
             }
@@ -523,56 +525,105 @@ namespace Synthora.Controls
 
         private void OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
-            UpdateSelectedText();
+            if (ReferenceEquals(e.Source, this))
+            {
+                UpdateSelectedText();
+            }
+        }
+
+        private void ClearEvaluators()
+        {
+            if (_evaluators == null)
+            {
+                return;
+            }
+
+            foreach (var evaluator in _evaluators.Values)
+            {
+                evaluator.Dispose();
+            }
+
+            _evaluators = null;
         }
 
         private void UpdateSelectedText()
         {
-            if (_updatingSelectedItems)
-            {
-                return;
-            }
-
             var selectedItems = SelectedItems;
-            if (selectedItems == null || selectedItems.Count == 0)
-            {
-                SelectedText = string.Empty;
-                return;
-            }
-
+            ObserveSelectedItems(selectedItems as INotifyCollectionChanged);
+            var count = selectedItems?.Count ?? Selection.Count;
             var allSelectedText = AllSelectedText;
-            if (selectedItems.Count == Items.Count && !string.IsNullOrEmpty(allSelectedText))
+            if (count == 0 || (count == ItemCount && !string.IsNullOrEmpty(allSelectedText)))
             {
-                SelectedText = allSelectedText;
+                ClearEvaluators();
+                SelectedText = count == 0 ? string.Empty : allSelectedText;
                 return;
             }
 
-            var format = ItemDisplayStringFormat;
-            var useDefaultFormat = format == defaultItemDisplayStringFormat;
+            // A custom selection model exposes its items only through Selection.
+            var items = (IEnumerable?)selectedItems ?? Selection.SelectedItems;
+            var binding = DisplayMemberBinding;
+            var attached = this.IsAttachedToVisualTree();
             var separator = SelectionSeparator;
-            var stringBuilder = new StringBuilder();
-            var appendSeparator = false;
-            foreach (var item in selectedItems)
+            var text = new StringBuilder();
+            BindingEvaluator? temporary = null;
+            try
             {
-                if (appendSeparator && !string.IsNullOrEmpty(separator))
+                var first = true;
+                foreach (var item in items)
                 {
-                    stringBuilder.Append(separator);
-                }
+                    if (!first)
+                    {
+                        text.Append(separator);
+                    }
 
-                stringBuilder.Append(FormatSelectedItem(item, format, useDefaultFormat));
-                appendSeparator = true;
+                    first = false;
+                    if (attached && (item is ContentControl || (binding != null && item is not null and not ValueType)))
+                    {
+                        _evaluators ??= new(ReferenceEqualityComparer.Instance);
+                        if (!_evaluators.TryGetValue(item, out var evaluator) ||
+                            (item is ContentControl content && !ReferenceEquals(evaluator.DataContext, content.Content)))
+                        {
+                            evaluator?.Dispose();
+                            evaluator = new BindingEvaluator(binding, item, UpdateSelectedText);
+                            _evaluators[item] = evaluator;
+                        }
+
+                        evaluator.InUse = true;
+                        text.Append(evaluator.Value);
+                    }
+                    else
+                    {
+                        var value = item is ContentControl control ? control.Content : item;
+                        if (binding != null)
+                        {
+                            temporary ??= new BindingEvaluator(binding);
+                            value = temporary.Evaluate(value);
+                        }
+
+                        text.Append(value);
+                    }
+                }
+            }
+            finally
+            {
+                temporary?.Dispose();
             }
 
-            SelectedText = stringBuilder.ToString();
-        }
+            if (_evaluators != null)
+            {
+                foreach (var (item, evaluator) in _evaluators)
+                {
+                    if (!evaluator.InUse)
+                    {
+                        evaluator.Dispose();
+                        _evaluators.Remove(item);
+                    }
 
-        private static string FormatSelectedItem(object? item, string format, bool useDefaultFormat)
-        {
-            var value = item is ContentControl contentControl ? contentControl.Content : item;
+                    evaluator.InUse = false;
+                }
+            }
 
-            return useDefaultFormat
-                ? value?.ToString() ?? string.Empty
-                : string.Format(format, value);
+            SelectedText = text.ToString();
         }
 
         private void UpdateDropDownPseudoClass()

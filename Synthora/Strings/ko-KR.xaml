@@ -13,6 +13,11 @@
     <x:String x:Key="StringTimePickerHourText">시</x:String>
     <x:String x:Key="StringTimePickerMinuteText">분</x:String>
     <x:String x:Key="StringTimePickerSecondText">초</x:String>
+    <!--  MultiComboBox  -->
+    <x:String x:Key="StringMultiComboBoxSelectAllText">모두 선택</x:String>
+    <x:String x:Key="StringMultiComboBoxUnselectAllText">모두 선택 해제</x:String>
+    <x:String x:Key="StringMultiComboBoxInvertSelectionText">선택 반전</x:String>
+    <x:String x:Key="StringMultiComboBoxAllSelectedText">모두 선택됨</x:String>
     <!--  TextBox/SelectableTextBox flyout  -->
     <x:String x:Key="StringTextFlyoutUndoText">실행 취소</x:String>
     <x:String x:Key="StringTextFlyoutRedoText">다시 실행</x:String>

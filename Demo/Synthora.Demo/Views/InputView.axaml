@@ -150,15 +150,15 @@
                                             <StackPanel Orientation="Horizontal" Spacing="{DynamicResource IconButtonPaddingDouble}">
                                                 <Button Classes="Secondary"
                                                         Command="{Binding $parent[MultiComboBox].SelectAll}"
-                                                        Content="Select All"
+                                                        Content="{DynamicResource StringMultiComboBoxSelectAllText}"
                                                         Theme="{StaticResource SolidButtonTheme}" />
                                                 <Button Classes="Secondary"
                                                         Command="{Binding $parent[MultiComboBox].InvertSelection}"
-                                                        Content="Invert"
+                                                        Content="{DynamicResource StringMultiComboBoxInvertSelectionText}"
                                                         Theme="{StaticResource SolidButtonTheme}" />
                                                 <Button Classes="Secondary"
                                                         Command="{Binding $parent[MultiComboBox].UnselectAll}"
-                                                        Content="Unselect All"
+                                                        Content="{DynamicResource StringMultiComboBoxUnselectAllText}"
                                                         Theme="{StaticResource SolidButtonTheme}" />
                                             </StackPanel>
                                         </Border>
@@ -175,22 +175,11 @@
                                      Columns="2"
                                      RowSpacing="16">
                             <StackPanel Spacing="12">
-                                <MultiComboBox ItemsSource="{Binding MultiComboBoxRoles}"
+                                <MultiComboBox DisplayMemberBinding="{Binding Name, StringFormat='Role: {0}'}"
+                                               ItemsSource="{Binding MultiComboBoxRoles}"
                                                PlaceholderText="Choose roles..."
                                                SelectedItems="{Binding SelectedMultiComboBoxRoles}"
-                                               TextBoxAssist.Header="MVVM roles">
-                                    <MultiComboBox.ItemTemplate>
-                                        <DataTemplate DataType="vm:MultiComboBoxRole">
-                                            <Grid ColumnDefinitions="*,Auto">
-                                                <TextBlock Text="{Binding Name}" />
-                                                <TextBlock Grid.Column="1"
-                                                           FontSize="11"
-                                                           Foreground="{DynamicResource ThemeForegroundLowBrush}"
-                                                           Text="{Binding Group}" />
-                                            </Grid>
-                                        </DataTemplate>
-                                    </MultiComboBox.ItemTemplate>
-                                </MultiComboBox>
+                                               TextBoxAssist.Header="MVVM roles" />
                                 <WrapPanel ItemSpacing="8" LineSpacing="8">
                                     <Button Command="{Binding AddMultiComboBoxRole}" Content="Add" />
                                     <Button Command="{Binding RemoveSelectedMultiComboBoxRoles}" Content="Remove selected" />

@@ -13,6 +13,11 @@
     <x:String x:Key="StringTimePickerHourText">hora</x:String>
     <x:String x:Key="StringTimePickerMinuteText">minuto</x:String>
     <x:String x:Key="StringTimePickerSecondText">segundo</x:String>
+    <!--  MultiComboBox  -->
+    <x:String x:Key="StringMultiComboBoxSelectAllText">Seleccionar todo</x:String>
+    <x:String x:Key="StringMultiComboBoxUnselectAllText">Deseleccionar todo</x:String>
+    <x:String x:Key="StringMultiComboBoxInvertSelectionText">Invertir selección</x:String>
+    <x:String x:Key="StringMultiComboBoxAllSelectedText">Todo seleccionado</x:String>
     <!--  TextBox/SelectableTextBox flyout  -->
     <x:String x:Key="StringTextFlyoutUndoText">Deshacer</x:String>
     <x:String x:Key="StringTextFlyoutRedoText">Rehacer</x:String>

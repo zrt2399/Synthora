@@ -1,5 +1,5 @@
-using System.Linq;
 using Avalonia.Controls;
+using Avalonia.Controls.Selection;
 using Avalonia.Interactivity;
 using Synthora.Controls;
 
@@ -23,14 +23,23 @@ namespace Synthora.Demo.Views
             };
 
             DirectMultiComboBox.Items.Add(item);
-            //DirectMultiComboBox.SelectedItems?.Add(item);
         }
 
         private void SelectDefaultMultiComboBoxRoles()
         {
-            DirectMultiComboBox.SelectedItems?.Clear();
-            DirectMultiComboBox.SelectedItems?.Add(DirectCalendarItem);
-            DirectMultiComboBox.SelectedItems?.Add(DirectDialogHostItem);
+            var selection = DirectMultiComboBox.Selection;
+            using (selection.BatchUpdate())
+            {
+                selection.Clear();
+                for (var i = 0; i < DirectMultiComboBox.ItemCount; i++)
+                {
+                    var item = DirectMultiComboBox.Items[i];
+                    if (item == DirectCalendarItem || item == DirectDialogHostItem)
+                    {
+                        selection.Select(i);
+                    }
+                }
+            }
         }
 
         private void SelectDefaultMultiComboBoxRoles(object? sender, RoutedEventArgs e)
@@ -40,24 +49,14 @@ namespace Synthora.Demo.Views
 
         private void RemoveDirectMultiComboBoxSelectedItems(object? sender, RoutedEventArgs e)
         {
-            var selectedItems = DirectMultiComboBox.SelectedItems?.Cast<object>().ToList();
-            if (selectedItems == null)
-            {
-                return;
-            }
-
-            foreach (var item in selectedItems)
-            {
-                DirectMultiComboBox.SelectedItems?.Remove(item);
-                //DirectMultiComboBox.Items.Remove(item);
-            }
+            DirectMultiComboBox.UnselectAll();
         }
 
         private void RemoveDirectMultiComboBoxLastItem(object? sender, RoutedEventArgs e)
         {
             if (DirectMultiComboBox.Items.Count > 0)
             {
-                DirectMultiComboBox.Items.Remove(DirectMultiComboBox.Items[DirectMultiComboBox.Items.Count - 1]);
+                DirectMultiComboBox.Items.RemoveAt(DirectMultiComboBox.Items.Count - 1);
             }
         }
     }
