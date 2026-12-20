@@ -18,9 +18,9 @@
                 <Setter Property="Background" Value="{DynamicResource PrimaryPressedBrush}" />
             </Style>
         </Style>
-        <Style Selector="^:disabled">
+        <!--<Style Selector="^:disabled">
             <Setter Property="Opacity" Value="0.25" />
-        </Style>
+        </Style>-->
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type PaginationItem}"
