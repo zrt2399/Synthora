@@ -245,7 +245,7 @@
             <Setter Property="Background" Value="{DynamicResource ThemeAccentBrush4}" />
         </Style>
         <Style Selector="^:selected:focus-within /template/ Border#RowBorder,^:selected:focus-within:pointerover /template/ Border#RowBorder">
-            <Setter Property="Background" Value="{DynamicResource ThemeAccentBrush3}" />
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentBrush4}" />
         </Style>
     </ControlTheme>
 
@@ -378,8 +378,8 @@
                         </DataGridRowsPresenter>
 
                         <!--<Rectangle Name="PART_BottomRightCorner"
-                                   Grid.Row="3"
-                                   Grid.Column="2" />-->
+                        Grid.Row="3"
+                        Grid.Column="2" />-->
 
                         <Border Name="BottomLeftCorner"
                                 Grid.Row="3"

@@ -83,7 +83,7 @@
         <Setter Property="ClipToBounds" Value="False" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Panel>
+                <Panel UseLayoutRounding="False">
                     <Ellipse Width="18"
                              Height="18"
                              VerticalAlignment="Center"
@@ -169,7 +169,6 @@
                                    Maximum="{TemplateBinding Maximum}"
                                    Minimum="{TemplateBinding Minimum}"
                                    Orientation="Horizontal"
-                                   UseLayoutRounding="False"
                                    Value="{TemplateBinding Value,
                                                            Mode=TwoWay}">
                                 <Track.DecreaseButton>
@@ -232,7 +231,6 @@
                                    Maximum="{TemplateBinding Maximum}"
                                    Minimum="{TemplateBinding Minimum}"
                                    Orientation="Vertical"
-                                   UseLayoutRounding="False"
                                    Value="{TemplateBinding Value,
                                                            Mode=TwoWay}">
                                 <Track.DecreaseButton>
