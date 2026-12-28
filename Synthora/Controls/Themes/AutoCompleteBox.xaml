@@ -33,76 +33,75 @@
         <Setter Property="MaxDropDownHeight" Value="200" />
         <Setter Property="Template">
             <ControlTemplate>
-                <DockPanel>
-                    <HeaderPresenter />
+                <Panel>
+                    <TextBox Name="PART_TextBox"
+                             Padding="{TemplateBinding Padding}"
+                             VerticalContentAlignment="Center"
+                             Background="{TemplateBinding Background}"
+                             BorderBrush="{TemplateBinding BorderBrush}"
+                             BorderThickness="{TemplateBinding BorderThickness}"
+                             CaretIndex="{TemplateBinding CaretIndex,
+                                                          Mode=TwoWay}"
+                             ClearSelectionOnLostFocus="{TemplateBinding ClearSelectionOnLostFocus}"
+                             CornerRadius="{TemplateBinding CornerRadius}"
+                             DataValidationErrors.Errors="{TemplateBinding DataValidationErrors.Errors}"
+                             InnerLeftContent="{TemplateBinding InnerLeftContent}"
+                             InnerRightContent="{TemplateBinding InnerRightContent}"
+                             MaxLength="{TemplateBinding MaxLength}"
+                             PlaceholderForeground="{TemplateBinding PlaceholderForeground}"
+                             PlaceholderText="{TemplateBinding PlaceholderText}"
+                             TemplatedControl.IsTemplateFocusTarget="True"
+                             TextBoxAssist.Header="{TemplateBinding TextBoxAssist.Header}"
+                             TextBoxAssist.HeaderHorizontalAlignment="{TemplateBinding TextBoxAssist.HeaderHorizontalAlignment}"
+                             TextBoxAssist.HeaderIsHitTestVisible="{TemplateBinding TextBoxAssist.HeaderIsHitTestVisible}"
+                             TextBoxAssist.HeaderPlacement="{TemplateBinding TextBoxAssist.HeaderPlacement}"
+                             TextBoxAssist.HeaderVerticalAlignment="{TemplateBinding TextBoxAssist.HeaderVerticalAlignment}"
+                             TextBoxAssist.IsRequired="{TemplateBinding TextBoxAssist.IsRequired}"
+                             TextBoxAssist.MaxWidth="{TemplateBinding TextBoxAssist.MaxWidth}"
+                             TextBoxAssist.MinWidth="{TemplateBinding TextBoxAssist.MinWidth}"
+                             TextBoxAssist.Width="{TemplateBinding TextBoxAssist.Width}"
+                             UseFloatingPlaceholder="{TemplateBinding UseFloatingPlaceholder}" />
 
-                    <Panel>
-                        <TextBox Name="PART_TextBox"
-                                 Width="{TemplateBinding TextBoxAssist.Width}"
-                                 MinWidth="{TemplateBinding TextBoxAssist.MinWidth}"
-                                 MaxWidth="{TemplateBinding TextBoxAssist.MaxWidth}"
-                                 Padding="{TemplateBinding Padding}"
-                                 VerticalContentAlignment="Center"
-                                 Background="{TemplateBinding Background}"
-                                 BorderBrush="{TemplateBinding BorderBrush}"
-                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                 CaretIndex="{TemplateBinding CaretIndex,
-                                                              Mode=TwoWay}"
-                                 ClearSelectionOnLostFocus="{TemplateBinding ClearSelectionOnLostFocus}"
-                                 CornerRadius="{TemplateBinding CornerRadius}"
-                                 DataValidationErrors.Errors="{TemplateBinding DataValidationErrors.Errors}"
-                                 InnerLeftContent="{TemplateBinding InnerLeftContent}"
-                                 InnerRightContent="{TemplateBinding InnerRightContent}"
-                                 MaxLength="{TemplateBinding MaxLength}"
-                                 PlaceholderForeground="{TemplateBinding PlaceholderForeground}"
-                                 PlaceholderText="{TemplateBinding PlaceholderText}"
-                                 TemplatedControl.IsTemplateFocusTarget="True"
-                                 UseFloatingPlaceholder="{TemplateBinding UseFloatingPlaceholder}" />
-
-                        <Popup Name="PART_Popup"
-                               InheritsTransform="True"
-                               IsLightDismissEnabled="True"
-                               Placement="BottomEdgeAlignedLeft"
-                               PlacementTarget="{Binding ElementName=PART_TextBox}"
-                               WindowManagerAddShadowHint="False">
-                            <!--  ScrollViewerAssist.IsDisabled="True" fix mouse scrolling triggers parent  -->
-                            <SystemShadowChrome MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
-                                                MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                                                BorderBrush="{TemplateBinding BorderBrush}"
-                                                BorderThickness="{TemplateBinding BorderThickness}"
-                                                ScrollViewerAssist.IsDisabled="True">
-                                <ListBox Name="PART_SelectingItemsControl"
-                                         Padding="{DynamicResource ThemeMenuFlyoutPadding}"
-                                         Background="Transparent"
-                                         BorderThickness="0"
-                                         Foreground="{TemplateBinding Foreground}"
-                                         ItemTemplate="{TemplateBinding ItemTemplate}"
-                                         ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                         ScrollViewer.IsScrollChainingEnabled="False"
-                                         ScrollViewer.VerticalScrollBarVisibility="Auto">
-                                    <ListBox.Styles>
-                                        <Style Selector="ListBoxItem">
-                                            <Setter Property="CornerRadius">
-                                                <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadius}" ConverterParameter="{x:Static CornerRadiusType.All}">
-                                                    <Binding Path="CornerRadius" RelativeSource="{RelativeSource AncestorType=SystemShadowChrome}" />
-                                                    <Binding Path="BorderThickness" RelativeSource="{RelativeSource AncestorType=SystemShadowChrome}" />
-                                                    <Binding Path="Padding" RelativeSource="{RelativeSource AncestorType=ListBox}" />
-                                                    <Binding Path="Margin" RelativeSource="{RelativeSource Mode=Self}" />
-                                                    <Binding Path="BorderThickness" RelativeSource="{RelativeSource Mode=Self}" />
-                                                </MultiBinding>
-                                            </Setter>
-                                        </Style>
-                                    </ListBox.Styles>
-                                </ListBox>
-                            </SystemShadowChrome>
-                        </Popup>
-                    </Panel>
-                </DockPanel>
+                    <Popup Name="PART_Popup"
+                           InheritsTransform="True"
+                           IsLightDismissEnabled="True"
+                           Placement="BottomEdgeAlignedLeft"
+                           PlacementTarget="{Binding ElementName=PART_TextBox}"
+                           WindowManagerAddShadowHint="False">
+                        <!--  ScrollViewerAssist.IsDisabled="True" fix mouse scrolling triggers parent  -->
+                        <SystemShadowChrome MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
+                                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            ScrollViewerAssist.IsDisabled="True">
+                            <ListBox Name="PART_SelectingItemsControl"
+                                     Padding="{DynamicResource ThemeMenuFlyoutPadding}"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Foreground="{TemplateBinding Foreground}"
+                                     ItemTemplate="{TemplateBinding ItemTemplate}"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                     ScrollViewer.IsScrollChainingEnabled="False"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                <ListBox.Styles>
+                                    <Style Selector="ListBoxItem">
+                                        <Setter Property="CornerRadius">
+                                            <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadius}" ConverterParameter="{x:Static CornerRadiusType.All}">
+                                                <Binding Path="CornerRadius" RelativeSource="{RelativeSource AncestorType=SystemShadowChrome}" />
+                                                <Binding Path="BorderThickness" RelativeSource="{RelativeSource AncestorType=SystemShadowChrome}" />
+                                                <Binding Path="Padding" RelativeSource="{RelativeSource AncestorType=ListBox}" />
+                                                <Binding Path="Margin" RelativeSource="{RelativeSource Mode=Self}" />
+                                                <Binding Path="BorderThickness" RelativeSource="{RelativeSource Mode=Self}" />
+                                            </MultiBinding>
+                                        </Setter>
+                                    </Style>
+                                </ListBox.Styles>
+                            </ListBox>
+                        </SystemShadowChrome>
+                    </Popup>
+                </Panel>
             </ControlTemplate>
         </Setter>
-        <Style Selector="^:disabled /template/ HeaderPresenter">
-            <Setter Property="Opacity" Value="{DynamicResource ThemeDisabledLowOpacity}" />
-        </Style>
     </ControlTheme>
 
 </ResourceDictionary> 

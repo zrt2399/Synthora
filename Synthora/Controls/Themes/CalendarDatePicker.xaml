@@ -79,57 +79,59 @@
         <Setter Property="IsTodayHighlighted" Value="True" />
         <Setter Property="Template">
             <ControlTemplate>
-                <DockPanel>
-                    <HeaderPresenter />
+                <Panel>
+                    <TextBox Name="PART_TextBox"
+                             Padding="{TemplateBinding Padding}"
+                             HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                             VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                             Background="{TemplateBinding Background}"
+                             BorderBrush="{TemplateBinding BorderBrush}"
+                             BorderThickness="{TemplateBinding BorderThickness}"
+                             CornerRadius="{TemplateBinding CornerRadius}"
+                             DataValidationErrors.Errors="{TemplateBinding DataValidationErrors.Errors}"
+                             PlaceholderForeground="{TemplateBinding PlaceholderForeground}"
+                             PlaceholderText="{TemplateBinding PlaceholderText}"
+                             TemplatedControl.IsTemplateFocusTarget="True"
+                             TextBoxAssist.Header="{TemplateBinding TextBoxAssist.Header}"
+                             TextBoxAssist.HeaderHorizontalAlignment="{TemplateBinding TextBoxAssist.HeaderHorizontalAlignment}"
+                             TextBoxAssist.HeaderIsHitTestVisible="{TemplateBinding TextBoxAssist.HeaderIsHitTestVisible}"
+                             TextBoxAssist.HeaderPlacement="{TemplateBinding TextBoxAssist.HeaderPlacement}"
+                             TextBoxAssist.HeaderVerticalAlignment="{TemplateBinding TextBoxAssist.HeaderVerticalAlignment}"
+                             TextBoxAssist.IsRequired="{TemplateBinding TextBoxAssist.IsRequired}"
+                             TextBoxAssist.MaxWidth="{TemplateBinding TextBoxAssist.MaxWidth}"
+                             TextBoxAssist.MinWidth="{TemplateBinding TextBoxAssist.MinWidth}"
+                             TextBoxAssist.Width="{TemplateBinding TextBoxAssist.Width}"
+                             UseFloatingPlaceholder="{TemplateBinding UseFloatingPlaceholder}">
+                        <TextBox.InnerRightContent>
+                            <Button Name="PART_Button"
+                                    Margin="{Binding $parent[CalendarDatePicker].Padding, Converter={StaticResource CalendarDatePickerDropDownButtonMarginMultiplier}}"
+                                    Focusable="False"
+                                    Theme="{StaticResource SimpleCalendarDatePickerButtonTheme}" />
+                        </TextBox.InnerRightContent>
+                    </TextBox>
 
-                    <Panel>
-                        <TextBox Name="PART_TextBox"
-                                 Width="{TemplateBinding TextBoxAssist.Width}"
-                                 MinWidth="{TemplateBinding TextBoxAssist.MinWidth}"
-                                 MaxWidth="{TemplateBinding TextBoxAssist.MaxWidth}"
-                                 Padding="{TemplateBinding Padding}"
-                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                 VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                                 Background="{TemplateBinding Background}"
-                                 BorderBrush="{TemplateBinding BorderBrush}"
-                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                 CornerRadius="{TemplateBinding CornerRadius}"
-                                 DataValidationErrors.Errors="{TemplateBinding DataValidationErrors.Errors}"
-                                 PlaceholderForeground="{TemplateBinding PlaceholderForeground}"
-                                 PlaceholderText="{TemplateBinding PlaceholderText}"
-                                 TemplatedControl.IsTemplateFocusTarget="True"
-                                 UseFloatingPlaceholder="{TemplateBinding UseFloatingPlaceholder}">
-                            <TextBox.InnerRightContent>
-                                <Button Name="PART_Button"
-                                        Margin="{Binding $parent[CalendarDatePicker].Padding, Converter={StaticResource CalendarDatePickerDropDownButtonMarginMultiplier}}"
-                                        Focusable="False"
-                                        Theme="{StaticResource SimpleCalendarDatePickerButtonTheme}" />
-                            </TextBox.InnerRightContent>
-                        </TextBox>
-
-                        <Popup Name="PART_Popup"
-                               IsLightDismissEnabled="True"
-                               Placement="BottomEdgeAlignedLeft"
-                               PlacementTarget="{Binding ElementName=PART_TextBox}"
-                               WindowManagerAddShadowHint="False">
-                            <SystemShadowChrome Name="SystemShadowChrome"
-                                                BorderBrush="{TemplateBinding BorderBrush}"
-                                                BorderThickness="{TemplateBinding BorderThickness}">
-                                <Calendar Name="PART_Calendar"
-                                          BorderThickness="0"
-                                          CornerRadius="0"
-                                          DisplayDate="{TemplateBinding DisplayDate}"
-                                          DisplayDateEnd="{TemplateBinding DisplayDateEnd}"
-                                          DisplayDateStart="{TemplateBinding DisplayDateStart}"
-                                          FirstDayOfWeek="{TemplateBinding FirstDayOfWeek}"
-                                          IsTodayHighlighted="{TemplateBinding IsTodayHighlighted}"
-                                          IsWeekNumberVisible="{TemplateBinding IsWeekNumberVisible}"
-                                          SelectedDate="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SelectedDate, Mode=TwoWay}"
-                                          WeekNumberRule="{TemplateBinding WeekNumberRule}" />
-                            </SystemShadowChrome>
-                        </Popup>
-                    </Panel>
-                </DockPanel>
+                    <Popup Name="PART_Popup"
+                           IsLightDismissEnabled="True"
+                           Placement="BottomEdgeAlignedLeft"
+                           PlacementTarget="{Binding ElementName=PART_TextBox}"
+                           WindowManagerAddShadowHint="False">
+                        <SystemShadowChrome Name="SystemShadowChrome"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}">
+                            <Calendar Name="PART_Calendar"
+                                      BorderThickness="0"
+                                      CornerRadius="0"
+                                      DisplayDate="{TemplateBinding DisplayDate}"
+                                      DisplayDateEnd="{TemplateBinding DisplayDateEnd}"
+                                      DisplayDateStart="{TemplateBinding DisplayDateStart}"
+                                      FirstDayOfWeek="{TemplateBinding FirstDayOfWeek}"
+                                      IsTodayHighlighted="{TemplateBinding IsTodayHighlighted}"
+                                      IsWeekNumberVisible="{TemplateBinding IsWeekNumberVisible}"
+                                      SelectedDate="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SelectedDate, Mode=TwoWay}"
+                                      WeekNumberRule="{TemplateBinding WeekNumberRule}" />
+                        </SystemShadowChrome>
+                    </Popup>
+                </Panel>
             </ControlTemplate>
         </Setter>
 
@@ -141,10 +143,6 @@
             <Style Selector="^ /template/ SystemShadowChrome#SystemShadowChrome">
                 <Setter Property="BorderBrush" Value="{DynamicResource SynthoraHighlightBorderBrush}" />
             </Style>
-        </Style>
-
-        <Style Selector="^:disabled /template/ HeaderPresenter">
-            <Setter Property="Opacity" Value="{DynamicResource ThemeDisabledLowOpacity}" />
         </Style>
     </ControlTheme>
 
