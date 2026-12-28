@@ -76,6 +76,7 @@
                                ShowButtonSpinner="{TemplateBinding ShowButtonSpinner}"
                                TextBoxAssist.Header="{TemplateBinding TextBoxAssist.Header}"
                                TextBoxAssist.HeaderHorizontalAlignment="{TemplateBinding TextBoxAssist.HeaderHorizontalAlignment}"
+                               TextBoxAssist.HeaderIsHitTestVisible="{TemplateBinding TextBoxAssist.HeaderIsHitTestVisible}"
                                TextBoxAssist.HeaderPlacement="{TemplateBinding TextBoxAssist.HeaderPlacement}"
                                TextBoxAssist.HeaderVerticalAlignment="{TemplateBinding TextBoxAssist.HeaderVerticalAlignment}"
                                TextBoxAssist.IsRequired="{TemplateBinding TextBoxAssist.IsRequired}"
