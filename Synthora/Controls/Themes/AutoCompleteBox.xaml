@@ -85,6 +85,7 @@
                                      ScrollViewer.VerticalScrollBarVisibility="Auto">
                                 <ListBox.Styles>
                                     <Style Selector="ListBoxItem">
+                                        <Setter Property="ItemsControlAssist.UseBringIntoViewPadding" Value="True" />
                                         <Setter Property="CornerRadius">
                                             <MultiBinding Converter="{x:Static SynthoraConverters.BorderCornerRadius}" ConverterParameter="{x:Static CornerRadiusType.All}">
                                                 <Binding Path="CornerRadius" RelativeSource="{RelativeSource AncestorType=SystemShadowChrome}" />
