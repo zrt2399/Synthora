@@ -71,6 +71,7 @@
                                BorderThickness="{TemplateBinding BorderThickness}"
                                BoxShadowAssist.BoxShadow="{TemplateBinding BoxShadowAssist.BoxShadow}"
                                ButtonSpinnerLocation="{TemplateBinding ButtonSpinnerLocation}"
+                               ClipToBounds="{TemplateBinding ClipToBounds}"
                                CornerRadius="{TemplateBinding CornerRadius}"
                                IsTabStop="False"
                                ShowButtonSpinner="{TemplateBinding ShowButtonSpinner}"
