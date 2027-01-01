@@ -40,4 +40,6 @@
     <x:Double x:Key="IconButtonPaddingDouble">4</x:Double>
 
     <x:Double x:Key="GridSplitterMinLength">4</x:Double>
+
+    <Thickness x:Key="TagPadding">3,1</Thickness>
 </ResourceDictionary>
